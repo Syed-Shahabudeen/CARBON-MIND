@@ -31,9 +31,9 @@ export default function About() {
         {/* Stats Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
           {[
-            { label: 'Cities Monitored', value: '07+', text: 'Chennai zones under active high-frequency AI surveillance.' },
-            { label: 'Pilot Cost Savings', value: '₹4.2 Cr', text: 'Reducing simulation overhead by eliminating expensive field trials.' },
-            { label: 'Economic Impact', value: '₹8.82 Cr', text: 'Estimated quarterly risk prevented via intelligent air intervention.' },
+            { label: 'Zones modelled', value: '07', text: 'Simulated scenario zones. One physical sensor node has been built.' },
+            { label: 'Hardware spend', value: '₹2,000', text: 'Self-funded cost of the prototype node, parts and shipping included.' },
+            { label: 'Physical nodes', value: '01', text: 'One ESP32 node on a breadboard. Not calibrated, no PM2.5 sensor yet.' },
           ].map((item, idx) => (
             <motion.div
               key={item.label}

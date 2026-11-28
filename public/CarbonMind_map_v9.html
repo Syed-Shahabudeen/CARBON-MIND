@@ -455,6 +455,8 @@ body::before{
 </style>
 </head>
 <body>
+<div style="position:fixed;top:6px;left:50%;transform:translateX(-50%);z-index:99999;background:rgba(255,180,0,0.14);border:1px solid rgba(255,180,0,0.5);color:#ffb400;font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:0.18em;padding:3px 10px;border-radius:3px;pointer-events:none">SIMULATED DATA — NOT A LIVE NETWORK</div>
+
 
 <!-- LOADING SCREEN -->
 <div id="loading">
@@ -631,7 +633,7 @@ body::before{
 
 <!-- CARBON ABSORPTION PANEL -->
 <div class="panel" id="absorption-panel">
-  <div class="panel-title"><span class="panel-dot" style="background:#00cfff;box-shadow:0 0 6px #00cfff"></span>CO₂ BALANCE</div>
+  <div class="panel-title"><span class="panel-dot" style="background:#00cfff;box-shadow:0 0 6px #00cfff"></span>CO₂ BALANCE (ILLUSTRATIVE)</div>
   <div class="panel-inner">
     <div class="abs-row"><span class="abs-key">EMISSION RATE</span><span class="abs-val" id="abs-emit" style="color:#ff5566">—</span></div>
     <div class="abs-row"><span class="abs-key">ABSORPTION</span><span class="abs-val" id="abs-absorb" style="color:#00ff88">—</span></div>
@@ -1171,7 +1173,7 @@ function updateAIInsights(){
     'rgba(0,255,136,0.04)';
   insightIdx++;
   // Ticker
-  const tickers=['■ CARBONMIND AI v2.3 ACTIVE','◆ 7 ZONES MONITORED','▲ NEXT FORECAST IN 28 MIN'];
+  const tickers=['■ CARBONMIND AI v2.3 ACTIVE','◆ 7 ZONES MODELLED','▲ NEXT FORECAST IN 28 MIN'];
   document.getElementById('insight-ticker').textContent=tickers[insightIdx%tickers.length];
 }
 

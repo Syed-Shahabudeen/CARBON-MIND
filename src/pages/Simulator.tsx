@@ -166,7 +166,7 @@ export default function Simulator() {
                       <IndianRupee className="w-6 h-6 text-carbon-primary" />
                     </div>
                     <div>
-                      <p className="text-[10px] font-bold text-white/30 uppercase tracking-widest mb-1">Total Fiscal Budget</p>
+                      <p className="text-[10px] font-bold text-white/30 uppercase tracking-widest mb-1">Total Fiscal Budget (illustrative)</p>
                       <p className="text-2xl font-mono font-bold text-white">₹{cost.toFixed(2)} Cr</p>
                     </div>
                   </div>
@@ -175,7 +175,7 @@ export default function Simulator() {
                       <Clock className="w-6 h-6 text-carbon-cyan" />
                     </div>
                     <div>
-                      <p className="text-[10px] font-bold text-white/30 uppercase tracking-widest mb-1">Deployment Timeline</p>
+                      <p className="text-[10px] font-bold text-white/30 uppercase tracking-widest mb-1">Deployment Timeline (indicative)</p>
                       <p className="text-2xl font-mono font-bold text-white">~{Math.round(cost * 3)} Local Cycles</p>
                     </div>
                   </div>
@@ -186,7 +186,7 @@ export default function Simulator() {
             <div className="p-8 bg-carbon-primary/5 border border-carbon-primary/10 rounded-[32px]">
               <p className="text-[13px] font-light text-white/60 leading-relaxed italic">
                 <span className="text-carbon-primary font-bold uppercase pr-2">Strategy:</span>
-                Increase Green Belt coverage by 15% in central wards to achieve a stable safe threshold. This intervention is predicted to save ₹1.2 Cr in reactive healthcare costs over the next fiscal year.
+                This projection is illustrative. The cost coefficients are placeholder values, not estimates for Chennai, and no healthcare saving is modelled.
               </p>
             </div>
           </div>
