@@ -10,10 +10,10 @@ export default function Simulator() {
   const selectedZone = zones.find(z => z.id === selectedZoneId) || zones[0];
   const [deployed, setDeployed] = useState(false);
 
-  const calculateProjectedPpm = () => {
-    const basePpm = selectedZone.ppm;
+  const calculateProjectedGasIndex = () => {
+    const baseGasIndex = selectedZone.gasIndex;
     const reduction = (simulation.greenBelt * 0.4) + (simulation.traffic * 0.6) + (simulation.industrial * 0.8);
-    return Math.max(Math.round(basePpm - reduction), 40);
+    return Math.max(Math.round(baseGasIndex - reduction), 40);
   };
 
   const calculateCost = () => {
@@ -33,7 +33,7 @@ export default function Simulator() {
     toast.success('AI OPTIMAL PARAMETERS APPLIED');
   };
 
-  const projectedPpm = calculateProjectedPpm();
+  const projectedGasIndex = calculateProjectedGasIndex();
   const cost = calculateCost();
 
   return (
@@ -68,8 +68,8 @@ export default function Simulator() {
                 </div>
                 <h3 className="text-lg font-orbitron font-medium text-white/90 uppercase tracking-tight text-left">{zone.name}</h3>
                 <div className="flex items-baseline gap-2 mt-2">
-                  <span className="text-3xl font-mono font-bold text-white">{zone.ppm}</span>
-                  <span className="text-[10px] text-white/20 uppercase font-bold tracking-widest font-mono">PPM</span>
+                  <span className="text-3xl font-mono font-bold text-white">{zone.gasIndex}</span>
+                  <span className="text-[10px] text-white/20 uppercase font-bold tracking-widest font-mono">GAS INDEX</span>
                 </div>
               </button>
             ))}
@@ -131,7 +131,7 @@ export default function Simulator() {
               <div className="flex flex-col items-center gap-4">
                 <span className="text-[11px] font-bold text-white/30 uppercase tracking-widest">Atmospheric State</span>
                 <div className="flex flex-col items-center">
-                  <span className="text-5xl font-mono font-bold text-white/40">{selectedZone.ppm}</span>
+                  <span className="text-5xl font-mono font-bold text-white/40">{selectedZone.gasIndex}</span>
                   <span className="text-[10px] text-white/20 font-bold uppercase tracking-widest">Current</span>
                 </div>
               </div>
@@ -142,12 +142,12 @@ export default function Simulator() {
                 <span className="text-[11px] font-bold text-white/30 uppercase tracking-widest">Projected Outcome</span>
                 <div className="flex flex-col items-center">
                   <motion.span 
-                    key={projectedPpm}
+                    key={projectedGasIndex}
                     initial={{ scale: 1.2, color: '#10ff9d' }}
                     animate={{ scale: 1, color: '#10ff9d' }}
                     className="text-6xl font-mono font-bold text-carbon-primary"
                   >
-                    {projectedPpm}
+                    {projectedGasIndex}
                   </motion.span>
                   <span className="text-[10px] text-white/20 font-bold uppercase tracking-widest underline decoration-carbon-primary decoration-2 underline-offset-8">Simulation Success</span>
                 </div>

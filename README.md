@@ -11,11 +11,13 @@ still needs funding.
 [![CI](https://github.com/Syed-Shahabudeen/CARBON-MIND/actions/workflows/ci.yml/badge.svg)](https://github.com/Syed-Shahabudeen/CARBON-MIND/actions/workflows/ci.yml)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-0a7d4f.svg)](LICENSE)
 
-> **Read this first:** the dashboard runs on a simulated feed. One breadboard node
+> **Read this first:** the dashboard runs on a simulated feed. **All seven zones are
+> simulated — none of them is a real monitoring station.** One breadboard node
 > exists and has been photographed; the seven-zone city view is a modelled
 > scenario used to design the interface and the decision logic. Every financial
-> figure in the UI is an illustrative placeholder, not a measured saving. See
-> [Built vs planned](#built-vs-planned) and [Limitations](#limitations).
+> figure in the UI is an illustrative placeholder, not a measured saving. **There is
+> no PM2.5 sensor on the prototype.** See [Built vs planned](#built-vs-planned) and
+> [Limitations](#limitations).
 
 ---
 
@@ -122,10 +124,13 @@ Full parts list: [hardware/BOM.md](hardware/BOM.md). Wiring table and diagram:
 [hardware/wiring.md](hardware/wiring.md), [hardware/wiring-diagram.svg](hardware/wiring-diagram.svg).
 Firmware: [hardware/carbonmind_node/carbonmind_node.ino](hardware/carbonmind_node/carbonmind_node.ino).
 
-> **No PM2.5 sensor.** The MQ-135 responds to a broad family of gases and cannot
-> report PM2.5. In this build it produces an **uncalibrated gas-proxy index**; the
-> numbers on screen are not µg/m³ and are not comparable with CPCB readings until
-> calibration against a reference instrument is done.
+> **Metric: gas index (uncalibrated).** The MQ-135 responds to a broad family of
+> gases and cannot report PM2.5 — **there is no particulate sensor on the
+> prototype.** The node reports an **uncalibrated gas index**: a unitless number
+> mapped from the sensor's analog output. It is not µg/m³, it is not a
+> concentration, and it is not comparable with CPCB readings until calibration
+> against a reference instrument is done. The interface labels it "gas index" for
+> that reason; any older text that called it a concentration was wrong.
 
 ## Built vs planned
 
@@ -176,7 +181,7 @@ must honour; it is documented here because the field loop is the next milestone.
   "ts": "2026-11-28T10:00:00+05:30",
   "location": { "name": "Ramapuram", "lat": 13.0328, "lon": 80.1565 },
   "readings": {
-    "gas_proxy_ppm": 46,
+    "gas_index": 46,
     "temperature_c": 29.4,
     "humidity_pct": 61.2
   },
@@ -190,7 +195,7 @@ must honour; it is documented here because the field loop is the next milestone.
 }
 ```
 
-Field notes: `gas_proxy_ppm` is the raw mapped ADC value, never a mass
+Field notes: `gas_index` is the raw mapped ADC value, never a mass
 concentration. `calibration.status` is mandatory precisely so a downstream reader
 cannot mistake an uncalibrated node for a reference-grade one.
 

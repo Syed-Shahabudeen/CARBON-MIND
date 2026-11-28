@@ -21,7 +21,7 @@
 ### Simulation instead of telemetry
 
 Both `Dashboard.tsx` and `Home.tsx` start an interval that applies a small random
-walk to every zone's ppm through `updateZonePpm`. The status band is recomputed
+walk to every zone's gas index through `updateZoneGasIndex`. The status band is recomputed
 from the new value with the same thresholds used everywhere else. Nothing is
 fetched: there is no MQTT broker, no WebSocket and no device API in this build.
 The header's "TELEMETRY ACTIVE" badge refers to that in-browser loop.
@@ -36,7 +36,7 @@ the same seven zones purely as a fallback when the client sends none.
 ### Chat context injection
 
 `VayuBot.tsx` sends the conversation plus the current zones. `buildSystemPrompt`
-in `server.js` flattens them to `Name: 148 PPM (MODERATE), …` and prepends that to
+in `server.js` flattens them to `Name: 148 gas index (MODERATE), …` and prepends that to
 the system message, so the model can answer about the current screen without the
 user restating it. The request is server-side, so the API key stays on the server.
 

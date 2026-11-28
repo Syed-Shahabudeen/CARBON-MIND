@@ -10,28 +10,28 @@ interface ZoneCardProps {
   onClick: () => void;
 }
 
-function getPpmColor(ppm: number): string {
-  if (ppm <= 80) return '#00ff88';
-  if (ppm <= 120) return '#ffd60a';
-  if (ppm <= 200) return '#ff3b3b';
+function getGasIndexColor(gasIndex: number): string {
+  if (gasIndex <= 80) return '#00ff88';
+  if (gasIndex <= 120) return '#ffd60a';
+  if (gasIndex <= 200) return '#ff3b3b';
   return '#ff0000';
 }
 
-function getDangerBarColor(ppm: number): string {
-  if (ppm <= 80) return '#00ff88';
-  if (ppm <= 120) return '#ffd60a';
-  if (ppm <= 200) return '#ff8800';
+function getDangerBarColor(gasIndex: number): string {
+  if (gasIndex <= 80) return '#00ff88';
+  if (gasIndex <= 120) return '#ffd60a';
+  if (gasIndex <= 200) return '#ff8800';
   return '#ff0000';
 }
 
 export const ZoneCard: React.FC<ZoneCardProps> = ({ zone, isSelected, onClick }) => {
   const isIncreasing = zone.trend[zone.trend.length - 1] > zone.trend[0];
   const delta = Math.abs(zone.trend[zone.trend.length - 1] - zone.trend[zone.trend.length - 2]);
-  const ppmColor = getPpmColor(zone.ppm);
-  const barColor = getDangerBarColor(zone.ppm);
-  const dangerPercent = Math.min((zone.ppm / 200) * 100, 100);
-  const isOverDanger = zone.ppm > 200;
-  const isWarning = zone.ppm > 150;
+  const gasColor = getGasIndexColor(zone.gasIndex);
+  const barColor = getDangerBarColor(zone.gasIndex);
+  const dangerPercent = Math.min((zone.gasIndex / 200) * 100, 100);
+  const isOverDanger = zone.gasIndex > 200;
+  const isWarning = zone.gasIndex > 150;
 
   return (
     <motion.button
@@ -47,11 +47,11 @@ export const ZoneCard: React.FC<ZoneCardProps> = ({ zone, isSelected, onClick })
       )}
       style={{
         borderLeftWidth: isSelected ? '4px' : '3px',
-        borderLeftColor: ppmColor,
+        borderLeftColor: gasColor,
         boxShadow: isSelected 
-          ? `inset 0 0 30px ${ppmColor}10, 0 0 20px ${ppmColor}12`
-          : zone.ppm > 120 
-            ? `inset 0 0 30px ${ppmColor}08, 0 0 15px ${ppmColor}06` 
+          ? `inset 0 0 30px ${gasColor}10, 0 0 20px ${gasColor}12`
+          : zone.gasIndex > 120 
+            ? `inset 0 0 30px ${gasColor}08, 0 0 15px ${gasColor}06` 
             : 'none',
       }}
     >
@@ -84,7 +84,7 @@ export const ZoneCard: React.FC<ZoneCardProps> = ({ zone, isSelected, onClick })
 
       <div className="flex items-end justify-between">
         <div>
-          {/* PPM number — CHANGE 4: 2.8rem Orbitron weight 700 */}
+          {/* GAS INDEX number — CHANGE 4: 2.8rem Orbitron weight 700 */}
           <div
             style={{
               fontSize: '2.8rem',
@@ -92,10 +92,10 @@ export const ZoneCard: React.FC<ZoneCardProps> = ({ zone, isSelected, onClick })
               fontWeight: 700,
               lineHeight: 1,
               letterSpacing: '-0.02em',
-              color: ppmColor,
+              color: gasColor,
             }}
           >
-            {zone.ppm}
+            {zone.gasIndex}
           </div>
 
           {/* Status badge — CHANGE 4: 12px, padding 3px 10px, border-radius 4px */}
@@ -143,7 +143,7 @@ export const ZoneCard: React.FC<ZoneCardProps> = ({ zone, isSelected, onClick })
       {/* Danger Threshold Bar */}
       <div className="mt-auto pt-2">
         <div className="text-[7px] font-mono text-white/15 uppercase tracking-widest mb-1">
-          SAFE LIMIT: 200 ppm
+          ALERT THRESHOLD: 200
         </div>
         <div className="w-full h-[3px] bg-white/[0.04] rounded-full overflow-hidden">
           <motion.div

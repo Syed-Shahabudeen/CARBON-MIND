@@ -74,7 +74,7 @@ Solid arrows exist today. Dotted arrows are design intent, not behaviour.
    forecast read the selected zone; the simulator reads the selected zone's base
    value and applies its own formula.
 4. **Chat** — the client posts `{ messages, zones }`; the server flattens zones
-   into `Name: 148 PPM (MODERATE), …`, prepends it to a persona prompt, and
+   into `Name: 148 gas index (MODERATE), …`, prepends it to a persona prompt, and
    forwards the conversation to the model. The reply returns as JSON and is read
    aloud by the browser if the user enables audio.
 5. **Report** — `handleExport` collects the current zones and builds a two-page

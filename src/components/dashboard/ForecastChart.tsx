@@ -15,10 +15,10 @@ const ZONE_FORECAST_CONFIG: Record<string, { noActionRise: number; interventionD
 };
 
 function addNoise(value: number): number {
-  return value + (Math.random() * 8 - 4); // ±4 ppm noise
+  return value + (Math.random() * 8 - 4); // ±4 index noise
 }
 
-function generateForecastData(basePpm: number, zoneId: string) {
+function generateForecastData(baseGasIndex: number, zoneId: string) {
   const config = ZONE_FORECAST_CONFIG[zoneId] || { noActionRise: 20, interventionDrop: -30 };
   const steps = 7; // 0, 5, 10, 15, 20, 25, 30 minutes
   const data = [];
@@ -27,14 +27,14 @@ function generateForecastData(basePpm: number, zoneId: string) {
     const t = i * 5;
     const progress = i / (steps - 1); // 0 to 1
     // Ease-in curve for "no action" (accelerating rise)
-    const noActionRaw = basePpm + config.noActionRise * Math.pow(progress, 1.3);
+    const noActionRaw = baseGasIndex + config.noActionRise * Math.pow(progress, 1.3);
     // Ease-out curve for "intervention" (decelerating drop)  
-    const interventionRaw = basePpm + config.interventionDrop * (1 - Math.pow(1 - progress, 1.5));
+    const interventionRaw = baseGasIndex + config.interventionDrop * (1 - Math.pow(1 - progress, 1.5));
 
     data.push({
       time: String(t),
-      noAction: Math.round(i === 0 ? basePpm : addNoise(noActionRaw)),
-      intervention: Math.round(i === 0 ? basePpm : addNoise(interventionRaw)),
+      noAction: Math.round(i === 0 ? baseGasIndex : addNoise(noActionRaw)),
+      intervention: Math.round(i === 0 ? baseGasIndex : addNoise(interventionRaw)),
     });
   }
   return data;
@@ -45,8 +45,8 @@ export const ForecastChart = () => {
   const selectedZone = zones.find(z => z.id === selectedZoneId) || zones[0];
 
   const forecastData = useMemo(
-    () => generateForecastData(selectedZone.ppm, selectedZone.id),
-    [selectedZone.ppm, selectedZone.id]
+    () => generateForecastData(selectedZone.gasIndex, selectedZone.id),
+    [selectedZone.gasIndex, selectedZone.id]
   );
 
   const noActionDelta = forecastData[forecastData.length - 1].noAction - forecastData[0].noAction;
@@ -94,7 +94,7 @@ export const ForecastChart = () => {
               }}
             />
             
-            {/* Critical Threshold Line at 200 ppm */}
+            {/* Critical Threshold Line at 200 index */}
             <ReferenceLine 
               y={200} 
               stroke="#ff3b3b" 
@@ -158,13 +158,13 @@ export const ForecastChart = () => {
         <div className="absolute top-0 right-0 flex flex-col items-end gap-2 pr-4">
            <div className="flex items-center gap-2">
               <span className="text-[8px] font-bold text-red-500/60 uppercase tracking-widest">
-                Without Action: {noActionDelta >= 0 ? '+' : ''}{noActionDelta} PPM
+                Without Action: {noActionDelta >= 0 ? '+' : ''}{noActionDelta} index units
               </span>
               <div className="w-2 h-[2px] bg-red-500" />
            </div>
            <div className="flex items-center gap-2">
               <span className="text-[8px] font-bold text-emerald-500/60 uppercase tracking-widest">
-                With Action: {interventionDelta >= 0 ? '+' : ''}{interventionDelta} PPM
+                With Action: {interventionDelta >= 0 ? '+' : ''}{interventionDelta} index units
               </span>
               <div className="w-2 h-[2px] bg-emerald-500" />
            </div>
@@ -177,7 +177,7 @@ export const ForecastChart = () => {
            <div style={{ fontFamily: 'Orbitron, sans-serif', fontSize: '12px', fontWeight: 700, color: 'rgba(239,68,68,0.5)', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '8px' }}>No Action</div>
            {/* CHANGE 4: number 1.4rem */}
            <div style={{ fontFamily: 'Orbitron, sans-serif', fontSize: '1.4rem', fontWeight: 700, color: '#ef4444', lineHeight: 1 }}>
-             {noActionDelta >= 0 ? '+' : ''}{noActionDelta} ppm
+             {noActionDelta >= 0 ? '+' : ''}{noActionDelta} index
            </div>
         </div>
         <div className="flex-1 bg-emerald-500/5 border border-emerald-500/20 p-5 rounded-xl">
@@ -185,7 +185,7 @@ export const ForecastChart = () => {
            <div style={{ fontFamily: 'Orbitron, sans-serif', fontSize: '12px', fontWeight: 700, color: 'rgba(16,185,129,0.5)', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '8px' }}>With Intervention</div>
            {/* CHANGE 4: number 1.4rem */}
            <div style={{ fontFamily: 'Orbitron, sans-serif', fontSize: '1.4rem', fontWeight: 700, color: '#10b981', lineHeight: 1 }}>
-             {interventionDelta >= 0 ? '+' : ''}{interventionDelta} ppm
+             {interventionDelta >= 0 ? '+' : ''}{interventionDelta} index
            </div>
         </div>
       </div>

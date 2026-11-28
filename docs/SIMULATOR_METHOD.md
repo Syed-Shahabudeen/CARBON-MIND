@@ -12,7 +12,7 @@ is checkable line by line.
 setInterval(() => {
   zones.forEach(zone => {
     const offset = Math.floor(Math.random() * 5) - 2;   // -2 .. +2
-    updateZonePpm(zone.id, zone.ppm + offset);
+    updateZoneGasIndex(zone.id, zone.gasIndex + offset);
   });
 }, 3500);
 ```

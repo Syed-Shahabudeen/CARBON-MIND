@@ -3,7 +3,7 @@ export type Status = 'DANGEROUS' | 'MODERATE' | 'FAIR' | 'GOOD';
 export interface Zone {
   id: string;
   name: string;
-  ppm: number;
+  gasIndex: number;
   status: Status;
   aqi: number;
   trend: number[];
@@ -20,5 +20,5 @@ export interface SimulationState {
   greenBelt: number;
   traffic: number;
   industrial: number;
-  projectedPpm: number;
+  projectedGasIndex: number;
 }

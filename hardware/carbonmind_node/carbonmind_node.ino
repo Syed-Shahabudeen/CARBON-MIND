@@ -135,7 +135,7 @@ void printTelemetry(int index, int raw, float tempC, float humidity) {
   // Shape matches the schema documented in the repository README.
   Serial.print("{\"node_id\":\"" NODE_ID "\",");
   Serial.print("\"firmware\":\"" FIRMWARE_VER "\",");
-  Serial.print("\"readings\":{\"gas_proxy_ppm\":");
+  Serial.print("\"readings\":{\"gas_index\":");
   Serial.print(index);
   Serial.print(",\"adc_raw\":");
   Serial.print(raw);

@@ -17,7 +17,7 @@ Photograph of the assembled prototype:
 - **MQ-135** — a broad-spectrum gas sensor. It responds to CO₂, NH₃, NOₓ, alcohol,
   benzene and smoke together, so its output is a **gas-based air-quality proxy
   index**, not a concentration. The firmware maps the ADC reading to a 0-1000
-  index and labels it `gas_proxy_ppm` to keep that distinction visible in the data.
+  index and labels it `gas_index` to keep that distinction visible in the data.
 - **DHT11** — temperature and humidity, used to sanity-check the gas reading
   (response drifts with humidity) and shown on the OLED.
 

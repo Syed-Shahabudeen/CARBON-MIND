@@ -9,9 +9,9 @@ simulated. See [SIMULATOR_METHOD.md](SIMULATOR_METHOD.md) for exactly how.
 
 - Seven Chennai zones held in a Zustand store (`src/store.ts`): Ramapuram,
   Velachery, Perungudi, Arumbakkam, Alandur, Tambaram, T. Nagar.
-- Each zone carries a gas-proxy index in ppm, a status band, an AQI-style number
+- Each zone carries a gas index (uncalibrated, unitless), a status band, an AQI-style number
   and a short trend series.
-- Status bands are fixed thresholds in `updateZonePpm`: `> 200 DANGEROUS`,
+- Status bands are fixed thresholds in `updateZoneGasIndex`: `> 200 DANGEROUS`,
   `> 130 MODERATE`, `> 80 FAIR`, otherwise `GOOD`.
 - A `setInterval` every 3.5 s applies a small random walk to the values, which is
   what produces the "live" feel. No network device is contacted.
@@ -56,7 +56,7 @@ Three sliders — green belt, traffic restriction, industrial scrub, each 0-100%
 feed two transparent formulas in `src/pages/Simulator.tsx`:
 
 ```
-projected_ppm = max(round(base_ppm - (greenBelt*0.4 + traffic*0.6 + industrial*0.8)), 40)
+projected_index = max(round(base_index - (greenBelt*0.4 + traffic*0.6 + industrial*0.8)), 40)
 cost_crore    = greenBelt*0.06 + traffic*0.045 + industrial*0.09
 ```
 

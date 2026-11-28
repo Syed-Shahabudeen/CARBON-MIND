@@ -36,7 +36,7 @@ export const ReportGenerator = () => {
       doc.rect(20, y, 170, 7, 'F');
       doc.text('ZONE NAME', 25, y + 5);
       doc.text('STATUS', 80, y + 5);
-      doc.text('PPM', 120, y + 5);
+      doc.text('GAS INDEX', 120, y + 5);
       doc.text('AQI', 150, y + 5);
       
       y += 7;
@@ -48,7 +48,7 @@ export const ReportGenerator = () => {
         doc.setFont('helvetica', 'normal');
         doc.text(zone.name, 25, y + 5);
         doc.text(zone.status, 80, y + 5);
-        doc.text(zone.ppm.toString(), 120, y + 5);
+        doc.text(zone.gasIndex.toString(), 120, y + 5);
         doc.text(zone.aqi.toString(), 150, y + 5);
         y += 7;
       });
@@ -62,7 +62,7 @@ export const ReportGenerator = () => {
       doc.setFont('helvetica', 'normal');
       doc.setFontSize(9);
       const summaryPoints = [
-        '- Highest pollution node detected in Velachery (148 PPM).',
+        '- Highest pollution node detected in Velachery (148 GAS INDEX).',
         '- Primary city-wide cause identified as Vehicle Emissions (42% average).',
         '- Economic burden of inaction estimated at Rs. 8.8 Cr for the current quarter.',
         '- Positive trend detected in Tambaram due to successful green belt projects.'

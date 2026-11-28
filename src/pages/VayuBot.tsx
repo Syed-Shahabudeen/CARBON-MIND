@@ -227,17 +227,17 @@ export default function VayuBot() {
       <div className="absolute bottom-32 right-10 z-50 organic-card border-none bg-[#0a1f12]/60 p-8 shadow-2xl backdrop-blur-xl w-72">
         <div className="panel-title mb-6">Live Assets</div>
 
-        {/* MQTT Sensor — mirrors Ramapuram PPM exactly */}
+        {/* Simulated sensor — mirrors Ramapuram gas index exactly */}
         {(() => {
           const ramapuram = zones.find(z => z.id === 'ramapuram');
-          const ppm = ramapuram?.ppm ?? 0;
+          const gasIndex = ramapuram?.gasIndex ?? 0;
           const mqttColor =
-            ppm > 130 ? '#ff3b3b' :
-            ppm > 80  ? '#ffd60a' :
+            gasIndex > 130 ? '#ff3b3b' :
+            gasIndex > 80  ? '#ffd60a' :
                         '#00ff88';
           const mqttLabel =
-            ppm > 130 ? 'CRITICAL' :
-            ppm > 80  ? 'MODERATE' :
+            gasIndex > 130 ? 'CRITICAL' :
+            gasIndex > 80  ? 'MODERATE' :
                         'SAFE';
           return (
             <div
@@ -251,16 +251,16 @@ export default function VayuBot() {
             >
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
                 <span style={{ fontSize: '8px', fontWeight: 700, color: 'rgba(255,255,255,0.35)', textTransform: 'uppercase', letterSpacing: '0.2em', fontFamily: 'Share Tech Mono, monospace' }}>
-                  ⬡ MQTT SENSOR — RAMAPURAM
+                  ⬡ SIMULATED SENSOR — RAMAPURAM
                 </span>
                 <span style={{ fontSize: '11px', fontFamily: 'Orbitron, monospace', fontWeight: 900, color: mqttColor }}>
-                  {Math.round(ppm)} ppm
+                  {Math.round(gasIndex)} index
                 </span>
               </div>
               <div style={{ height: '3px', background: 'rgba(255,255,255,0.06)', borderRadius: '2px', overflow: 'hidden' }}>
                 <motion.div
                   initial={{ width: 0 }}
-                  animate={{ width: `${Math.min((ppm / 200) * 100, 100)}%` }}
+                  animate={{ width: `${Math.min((gasIndex / 200) * 100, 100)}%` }}
                   transition={{ duration: 1 }}
                   style={{ height: '100%', background: mqttColor, borderRadius: '2px' }}
                 />
@@ -275,21 +275,21 @@ export default function VayuBot() {
         <div className="space-y-5">
           {zones.slice(0, 4).map(z => {
             const zoneColor =
-              z.ppm > 130 ? '#ff3b3b' :
-              z.ppm > 80  ? '#ffd60a' :
+              z.gasIndex > 130 ? '#ff3b3b' :
+              z.gasIndex > 80  ? '#ffd60a' :
                             '#00ff88';
             return (
               <div key={z.id} className="space-y-1.5">
                 <div className="flex justify-between items-end">
                   <span className="text-[9px] font-bold text-white/30 uppercase tracking-[0.2em]">{z.name}</span>
                   <span style={{ fontSize: '10px', fontFamily: 'monospace', fontWeight: 700, color: zoneColor }}>
-                    {z.ppm}
+                    {z.gasIndex}
                   </span>
                 </div>
                 <div className="h-[1.5px] w-full bg-white/5 rounded-full overflow-hidden">
                   <motion.div
                     initial={{ width: 0 }}
-                    animate={{ width: `${Math.min((z.ppm / 200) * 100, 100)}%` }}
+                    animate={{ width: `${Math.min((z.gasIndex / 200) * 100, 100)}%` }}
                     style={{ height: '100%', background: zoneColor, borderRadius: '9999px', transition: 'all 1s' }}
                   />
                 </div>
@@ -305,7 +305,7 @@ export default function VayuBot() {
           <Sparkles className="w-5 h-5 text-carbon-primary" />
         </div>
         <p className="text-[11px] font-light leading-relaxed text-white/40 italic font-orbitron">
-          "Satellite telemetry active. Monitoring particulate movement in Chennai South."
+          "Simulated telemetry active. No particulate sensor is connected to this build."
         </p>
       </div>
 
