@@ -81,7 +81,7 @@ function handleExport(zonesData: { id: string; name: string; gasIndex: number; s
       // Top Right
       pdf.setFontSize(8);
       pdf.text(`Generated: ${dateStr}`, W - M, 16, { align: 'right' });
-      pdf.text(`Live Sensor: ${avgGasIndex} GAS INDEX`, W - M, 21, { align: 'right' });
+      pdf.text(`Simulated feed: ${avgGasIndex} gas index`, W - M, 21, { align: 'right' });
 
       // Horizontal Rule
       draw(NAVY);
@@ -95,7 +95,7 @@ function handleExport(zonesData: { id: string; name: string; gasIndex: number; s
       pdf.setFont('helvetica', 'normal');
       pdf.setFontSize(7);
       pdf.text(
-        `CarbonMind - Urban CO2 Intelligence Report  |  Page ${pageNum} of ${totalPages}`,
+        `CarbonMind - illustrative decision brief. Readings simulated, costs projected.  |  Page ${pageNum} of ${totalPages}`,
         W / 2, H - 8, { align: 'center' }
       );
     }
@@ -191,7 +191,7 @@ function handleExport(zonesData: { id: string; name: string; gasIndex: number; s
     y = sectionHead('SECTION 3: Primary Pollution Causes', y);
     const causes = [
       { t: 'Industrial Emissions', d: 'Factories along Porur-Ramapuram and Perungudi belts release continuous CO2 through manufacturing processes and power generation.' },
-      { t: 'Traffic Congestion', d: 'OMR, GST Road, and Mount Poonamallee Road carry 50,000+ vehicles daily, creating persistent exhaust emissions during peak hours.' },
+      { t: 'Traffic Congestion', d: 'OMR, GST Road and Mount Poonamallee Road carry heavy peak-hour traffic, a persistent exhaust source in this corridor.' },
       { t: 'Construction Dust', d: 'Metro Phase 2 and 14+ active construction sites in Perungudi-Alandur corridor generate significant particulate matter.' },
       { t: 'Landfill Decomposition', d: 'Perungudi landfill active methane and CO2 release from organic waste decomposition.' },
       { t: 'Poor Air Circulation', d: 'Unfavorable wind patterns trap pollutants in interior zones, preventing natural dispersal.' }
@@ -218,10 +218,10 @@ function handleExport(zonesData: { id: string; name: string; gasIndex: number; s
     y = 40;
     y = sectionHead('SECTION 4: Recommended Solutions', y);
     const solutions = [
-      { t: 'Smart Traffic Control Systems', d: 'AI-optimized signals at 12 key junctions with estimated 15-25% emission reduction in targeted corridors.' },
-      { t: 'Urban Green Belt Expansion', d: 'Plant 2,000 trees/km along OMR and GST Road medians within a 6-month implementation timeline.' },
+      { t: 'Smart Traffic Control Systems', d: 'AI-optimised signals at key junctions. The emission reduction is a design target here, not a modelled result.' },
+      { t: 'Urban Green Belt Expansion', d: 'Plant native species along OMR and GST Road medians; survival and cooling effect are not modelled by this tool.' },
       { t: 'Industrial Emission Regulation', d: 'Mandate scrubbers for all factories exceeding 500 sq.m. in Ramapuram-Porur industrial belt.' },
-      { t: 'IoT + AI Monitoring Network', d: 'Deploy 500 MQ-135 sensor nodes across Chennai for real-time predictive analytics and early warning.' },
+      { t: 'IoT + AI Monitoring Network', d: 'Build toward a 25-node calibrated network in Phase 2, subject to funding (see docs/FUNDING_AND_SUSTAINABILITY.md).' },
       { t: 'EV Fleet Conversion', d: 'Convert CMBT diesel fleet and auto-rickshaws to CNG/electric vehicles for an estimated 28% CO2 reduction.' }
     ];
     solutions.forEach(s => {
@@ -236,7 +236,7 @@ function handleExport(zonesData: { id: string; name: string; gasIndex: number; s
     y += 6;
 
     // ── SECTION 5: Cost Estimate ──────────────────────────────────────
-    y = sectionHead('SECTION 5: Cost Estimate', y);
+    y = sectionHead('SECTION 5: Cost Model (actual + projected)', y);
     const costCols = [M, M + 62, M + 118];
     const costHeaders = ['Item', 'Cost Range', 'Notes'];
     fill(NAVY);
@@ -248,11 +248,11 @@ function handleExport(zonesData: { id: string; name: string; gasIndex: number; s
     y += 12;
 
     const costRows = [
-      ['IoT Sensor Unit (MQ-135 + ESP32)', 'Rs.5,000 - Rs.15,000', 'Per sensor node'],
-      ['Installation & Wiring', 'Rs.2,000 - Rs.5,000', 'Per site'],
-      ['Monthly Maintenance', 'Rs.1,000/month', 'Per unit'],
-      ['Cloud Infrastructure', 'Rs.8,000/month', 'For 500 nodes'],
-      ['Dashboard + AI Platform', 'Rs.2,50,000 one-time', 'Development cost'],
+      ['Prototype node as built', 'Rs.1,042', 'Actual spend, one node'],
+      ['Field-grade node (with PM2.5)', 'Rs.3,500 - 6,000', 'Projected, excludes calibration'],
+      ['Calibration co-location', 'Rs.3,000 - 6,000', 'Projected, per node, one-off'],
+      ['Cloud and connectivity', 'Rs.2,000/month', 'Projected, 12-node pilot'],
+      ['Documentation and publication', 'Rs.10,000', 'Projected'],
     ];
     costRows.forEach((row, idx) => {
       fill(idx % 2 === 0 ? WHITE : LTGREY);
@@ -273,8 +273,8 @@ function handleExport(zonesData: { id: string; name: string; gasIndex: number; s
     y = sectionHead('SECTION 6: Priority Recommendations', y);
     const priorities = [
       { t: 'IMMEDIATE (0-2 weeks)', items: ['Deploy construction dust barriers at all Metro Phase 2 sites', 'Activate smart traffic signals at OMR-Velachery junction', 'Install green mesh around Perungudi landfill perimeter'] },
-      { t: 'SHORT-TERM (1-6 months)', items: ['Convert CMBT bus depot fleet to CNG (Rs.1.8 Cr)', 'Deploy 100 IoT sensor nodes across priority zones', 'Launch EV auto-rickshaw program in Anna Nagar corridor'] },
-      { t: 'LONG-TERM (6-18 months)', items: ['Complete industrial scrubber mandate for Ramapuram belt', 'Plant 2,000-tree green belt along OMR and GST Road', 'Scale IoT network to 500 nodes citywide'] }
+      { t: 'SHORT-TERM (1-6 months)', items: ['Convert CMBT bus depot fleet to CNG (cost not assessed here)', 'Deploy the first 12 calibrated nodes across priority zones', 'Launch EV auto-rickshaw program in Anna Nagar corridor'] },
+      { t: 'LONG-TERM (6-18 months)', items: ['Complete industrial scrubber mandate for Ramapuram belt', 'Plant 2,000-tree green belt along OMR and GST Road', 'Scale to a 25-node calibrated network, then evaluate'] }
     ];
     priorities.forEach(p => {
       txt(TEXT);
@@ -493,7 +493,7 @@ export default function Dashboard() {
           <div style={{ display: 'flex', gap: '4rem', flexWrap: 'wrap', alignItems: 'center' }}>
             {/* CHANGE 4: Inaction cost typography */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-              <span style={{ fontSize: '11px', fontFamily: 'Rajdhani, sans-serif', color: '#666666', textTransform: 'uppercase', letterSpacing: '0.1em' }}>Inaction Risk</span>
+              <span style={{ fontSize: '11px', fontFamily: 'Rajdhani, sans-serif', color: '#666666', textTransform: 'uppercase', letterSpacing: '0.1em' }}>Inaction Risk (illustrative)</span>
               <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
                 <span style={{ fontSize: '2rem', fontFamily: 'Orbitron, sans-serif', fontWeight: 700, color: '#ff3b3b', lineHeight: 1 }}>₹8.82 CR</span>
                 <TrendingUp style={{ width: '16px', height: '16px', color: '#ff3b3b' }} className="animate-pulse" />
