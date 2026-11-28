@@ -24,7 +24,7 @@ function getDangerBarColor(ppm: number): string {
   return '#ff0000';
 }
 
-export const ZoneCard = ({ zone, isSelected, onClick }: ZoneCardProps) => {
+export const ZoneCard: React.FC<ZoneCardProps> = ({ zone, isSelected, onClick }) => {
   const isIncreasing = zone.trend[zone.trend.length - 1] > zone.trend[0];
   const delta = Math.abs(zone.trend[zone.trend.length - 1] - zone.trend[zone.trend.length - 2]);
   const ppmColor = getPpmColor(zone.ppm);
