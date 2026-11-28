@@ -30,13 +30,17 @@ Every price here is a **projection**, not a quote.
 
 | Item | Projected unit cost (Rs) | Why it is needed |
 | --- | --- | --- |
-| PM2.5/PM10 optical sensor (e.g. PMS5003 class) | 1,200-2,500 | The measurement this project is actually about |
-| Reference co-location / calibration run | 3,000-6,000 per node, one-off | Converts a proxy index into a defensible number |
+| Core node as built (items 1-10 above) | ~1,040 | Sensing, local readout, local alerts |
+| PM2.5/PM10 optical sensor (e.g. PMS5003 class) | 900-1,100 | The measurement this project is actually about |
 | Weatherproof enclosure + cable glands | 400-700 | Monsoon exposure |
 | Mounting bracket and pole hardware | 300-500 | Rooftop or lamp-post installation |
-| 5 V 2 A supply or solar + battery | 500-1,500 | Continuous duty |
-| SIM / connectivity allowance | 100-200 per month | Backhaul where Wi-Fi is absent |
-| **Projected field-node cost** | **~3,500-6,000** | Excludes calibration |
+| 5 V 2 A supply | 400-600 | Continuous duty |
+| **Projected field-node cost** | **~3,500 including PM2.5** | Estimate, to be confirmed by supplier quotes |
+
+Reference co-location is **not** a per-node cost: the funding plan budgets two
+calibration-grade reference sensors (Rs 12,000) so nodes can be compared against a
+defensible instrument rather than against each other. Connectivity is budgeted
+centrally, not per node.
 
 ## Consumables and tooling (not per node)
 

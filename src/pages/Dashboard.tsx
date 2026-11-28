@@ -465,10 +465,10 @@ export default function Dashboard() {
              </div>
           </div>
 
-          {/* PANEL 3: FORECAST ANALYSIS */}
+          {/* PANEL 3: ILLUSTRATIVE 30-MINUTE PROJECTION */}
           <div className="panel-card flex flex-col border-white/5">
              {/* CHANGE 4: Section heading scale-up */}
-             <div className="panel-title" style={{ fontSize: '13px', letterSpacing: '0.12em', color: '#00ff88' }}>30-MIN FORECAST ANALYSIS</div>
+             <div className="panel-title" style={{ fontSize: '13px', letterSpacing: '0.12em', color: '#00ff88' }}>30-MIN ILLUSTRATIVE PROJECTION</div>
              <div className="flex-grow pt-4">
                 <ForecastChart />
              </div>

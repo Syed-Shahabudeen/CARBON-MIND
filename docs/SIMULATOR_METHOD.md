@@ -1,4 +1,4 @@
-# Simulator and forecast method
+# Simulator and projection method
 
 Everything here is deterministic arithmetic on constants. There is no fitted
 model, no training data and no validation set. This document exists so that claim
@@ -62,11 +62,12 @@ is searched and the preset is not the minimum-cost solution to any stated target
 The name is retained because it is part of the interface, but the documentation and
 the README do not claim optimisation.
 
-## 3. The forecast chart
+## 3. The 30-minute projection chart
 
 `ForecastChart.tsx` projects two lines from the selected zone's stored trend: a
 no-action continuation and an intervention line offset by the simulator's current
-reduction. It is a visual what-if, not a time-series forecast. No model is
+reduction. It is an illustrative what-if projection, not a trained forecast and
+not a time-series model. No model is
 evaluated, so no error metric (MAE, RMSE) is reported anywhere in this README or
 the docs — there is nothing meaningful to measure against.
 

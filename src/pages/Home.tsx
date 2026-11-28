@@ -57,7 +57,7 @@ export default function Home() {
             className="max-w-md text-white/40 text-[16px] leading-loose font-medium uppercase tracking-wider font-rajdhani"
           >
             One ESP32 gas-sensor node and seven modelled Chennai zones. 
-            Rule-based 30-minute forecast, simulated zone values.
+            Rule-based 30-minute illustrative projection (not a trained forecast), simulated zone values.
           </motion.p>
 
           <div className="flex items-center gap-6 mt-4">

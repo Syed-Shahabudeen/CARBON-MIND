@@ -63,7 +63,7 @@ export default function About() {
                { step: '01', label: 'Sense', desc: 'MQ-135 gas index, read by the ESP32.', icon: Zap },
                { step: '02', label: 'Relay', desc: 'ESP32 posts readings, triggers local alerts.', icon: Cpu },
                { step: '03', label: 'Decide', desc: 'Fixed thresholds sort each zone. No ML model.', icon: LayoutDashboard },
-               { step: '04', label: 'Advise', desc: 'Dashboard summary plus rule-based forecast.', icon: Bot },
+               { step: '04', label: 'Advise', desc: 'Dashboard summary plus a rule-based, illustrative projection.', icon: Bot },
              ].map((item, idx) => (
                <div key={item.step} className="p-10 organic-card border-none bg-white/[0.03] space-y-6">
                  <div className="flex items-center justify-between">

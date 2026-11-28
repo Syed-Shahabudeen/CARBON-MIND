@@ -10,7 +10,7 @@
 | Motion | `motion` (Framer Motion API) for entrance and slider transitions |
 | Icons | `lucide-react` |
 | State | Zustand (`src/store.ts`) — zones, selected zone, chat messages, simulator parameters |
-| Charts | Recharts 3 (SVG) for forecast, cause breakdown and trends |
+| Charts | Recharts 3 (SVG) for the projection, cause breakdown and trends |
 | Map | Leaflet 1.9 loaded from unpkg inside `public/CarbonMind_map_v9.html` |
 | PDF | jsPDF, generated in the browser |
 | API | Express 4 on Node, `cors`, `dotenv`, `node-fetch` |
@@ -40,9 +40,10 @@ in `server.js` flattens them to `Name: 148 gas index (MODERATE), …` and prepen
 the system message, so the model can answer about the current screen without the
 user restating it. The request is server-side, so the API key stays on the server.
 
-### Forecast
+### Projection
 
-The forecast chart is a two-line projection, not a time-series model: the
+The 30-minute view is an illustrative what-if projection (not a trained forecast):
+it is a two-line extrapolation, not a time-series model: the
 no-action line extends the stored trend, the intervention line subtracts the
 simulator's reduction estimate. Treat both as visual what-ifs.
 

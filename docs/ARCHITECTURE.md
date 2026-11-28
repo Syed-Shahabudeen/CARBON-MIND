@@ -52,14 +52,14 @@ Solid arrows exist today. Dotted arrows are design intent, not behaviour.
 | Path | Responsibility |
 | --- | --- |
 | `src/store.ts` | Single source of truth: seven zones, selection, chat history, simulator parameters, status thresholds |
-| `src/pages/Dashboard.tsx` | Zone grid, live panel, ticker, 30-minute forecast, PDF brief |
+| `src/pages/Dashboard.tsx` | Zone grid, live panel, ticker, illustrative 30-minute projection, PDF brief |
 | `src/pages/Simulator.tsx` | Three levers, projection formula, cost estimate, preset |
 | `src/pages/MapView.tsx` | Full-height iframe host for the Leaflet map |
 | `public/CarbonMind_map_v9.html` | Standalone Leaflet map, six overlays |
 | `src/pages/VayuBot.tsx` | Chat UI, speech synthesis, optional speech recognition |
 | `src/pages/Home.tsx` | Landing view, duplicate of the live feed for presentation |
 | `src/pages/About.tsx` | Narrative page reached through the REPORTS nav item |
-| `src/components/dashboard/*` | Gauge, zone card, cause chart, forecast chart |
+| `src/components/dashboard/*` | Gauge, zone card, cause chart, projection chart |
 | `src/components/reports/ReportGenerator.tsx` | Report composition helpers |
 | `server.js` | Express service, builds the system prompt, calls the model |
 
@@ -71,7 +71,7 @@ Solid arrows exist today. Dotted arrows are design intent, not behaviour.
    from the same thresholds (`> 200` poor, `> 130` moderate, `> 80` fair, else
    good).
 3. **Derived views** — the gauge is pinned to Ramapuram; the cause chart and
-   forecast read the selected zone; the simulator reads the selected zone's base
+   projection read the selected zone; the simulator reads the selected zone's base
    value and applies its own formula.
 4. **Chat** — the client posts `{ messages, zones }`; the server flattens zones
    into `Name: 148 gas index (MODERATE), …`, prepends it to a persona prompt, and

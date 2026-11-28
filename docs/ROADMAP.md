@@ -46,7 +46,7 @@ particulate health burden, so this is not optional for a real deployment.
 
 ## M5 — Field deployment
 
-20-25 nodes, 8-12 weeks, one municipal partner. Requires the funding plan to be
+12 nodes, 8-12 weeks, one municipal partner. Requires the funding plan to be
 met.
 
 **Exit:** uptime above 90%, calibration maintained, a written evaluation including
