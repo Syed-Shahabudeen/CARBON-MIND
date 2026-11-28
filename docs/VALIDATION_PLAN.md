@@ -56,7 +56,7 @@ it as one.
 
 ## Phase D — field trial (requires funding)
 
-20-25 nodes, 8-12 weeks, one or two wards, with a pre-registered comparison
+12 nodes, 8-12 weeks, one or two wards, with a pre-registered comparison
 against the existing monitoring record. Success means the node network reproduces
 the reference monitor's daily pattern within a stated tolerance, not that AQI
 "improved" — attributing a city-level change to a monitoring project is not

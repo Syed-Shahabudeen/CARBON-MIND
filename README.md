@@ -44,7 +44,7 @@ rupee-scale sensor to a decision a municipal officer can actually act on.
 ## What this repository contains
 
 - **A dashboard** for seven Chennai zones: current gas-proxy index, status bands,
-  trend, cause breakdown, 30-minute forecast and a one-click PDF brief.
+  trend, cause breakdown, an illustrative 30-minute projection and a one-click PDF brief.
 - **An intervention simulator** with three levers (green belt, traffic
   restriction, industrial scrub) and a transparent, inspectable formula.
 - **VayuBot**, a chat assistant that answers using the current zone numbers as
@@ -60,11 +60,11 @@ rupee-scale sensor to a decision a municipal officer can actually act on.
 flowchart LR
     subgraph Field
         N1["ESP32 node<br/>MQ-135 + DHT11<br/>(1 built)"]
-        N2["Planned nodes<br/>20-25 (Phase 2)"]
+        N2["Planned nodes<br/>12 (Phase 2)"]
     end
 
     subgraph Browser["Operator console (React + Vite)"]
-        D["Dashboard<br/>7 zones, bands, forecast"]
+        D["Dashboard<br/>7 zones, bands, projection"]
         S["Simulator<br/>3 levers + cost model"]
         M["Map<br/>Leaflet, 6 overlays"]
         B["VayuBot<br/>chat + voice"]
@@ -122,7 +122,7 @@ the breadboard.
 | 3 × LED + resistors | Good / fair / poor indication | 30 |
 | Buzzer | Threshold alarm | 20 |
 | Breadboard, jumpers, USB cable | Assembly | 130 |
-| **Total** | | **~680 (core), ~2,000 including spares and shipping)** |
+| **Total** | | **~680 core; ~2,000 including spares and shipping** |
 
 Full parts list: [hardware/BOM.md](hardware/BOM.md). Wiring table and diagram:
 [hardware/wiring.md](hardware/wiring.md), [hardware/wiring-diagram.svg](hardware/wiring-diagram.svg).
@@ -135,6 +135,9 @@ Firmware: [hardware/carbonmind_node/carbonmind_node.ino](hardware/carbonmind_nod
 > concentration, and it is not comparable with CPCB readings until calibration
 > against a reference instrument is done. The interface labels it "gas index" for
 > that reason; any older text that called it a concentration was wrong.
+>
+> **Unit label history:** earlier builds labelled the readout "ppm"; the current
+> firmware and interface show a unitless, uncalibrated gas index.
 
 ## Built vs planned
 
@@ -152,7 +155,7 @@ Nothing in the right-hand column is claimed as done.
 | Node → dashboard telemetry ingestion | **Planned** — schema defined, endpoint not implemented |
 | Calibration against a reference PM monitor | **Planned** — Phase 2 |
 | PM2.5 / PM10 sensing | **Planned** — requires funded sensors |
-| 20-25 field nodes, weatherproof enclosures, mounting | **Planned** — see [funding plan](docs/FUNDING_AND_SUSTAINABILITY.md) |
+| 12 field nodes, weatherproof enclosures, mounting | **Planned** — see [funding plan](docs/FUNDING_AND_SUSTAINABILITY.md) |
 | Multi-city deployment, accounts, database persistence | **Not started** |
 
 ## Run it locally
@@ -210,7 +213,7 @@ cannot mistake an uncalibrated node for a reference-grade one.
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Components, data flow, why the simulation and field loops are separate |
 | [docs/FUNCTIONALITY.md](docs/FUNCTIONALITY.md) | What each screen does, and which numbers are placeholders |
 | [docs/TECH_STACK.md](docs/TECH_STACK.md) | Libraries and how the pieces fit |
-| [docs/SIMULATOR_METHOD.md](docs/SIMULATOR_METHOD.md) | The exact formulas behind the forecast and the intervention model |
+| [docs/SIMULATOR_METHOD.md](docs/SIMULATOR_METHOD.md) | The exact formulas behind the projection and the intervention model |
 | [docs/VALIDATION_PLAN.md](docs/VALIDATION_PLAN.md) | How the node will be calibrated and the dashboard evaluated |
 | [docs/ROADMAP.md](docs/ROADMAP.md) | Ordered milestones with exit criteria |
 | [docs/PRIVACY_AND_SAFETY.md](docs/PRIVACY_AND_SAFETY.md) | What data is collected, what is public, what is never collected |
@@ -222,8 +225,10 @@ cannot mistake an uncalibrated node for a reference-grade one.
 
 ## Limitations
 
-1. **Simulated data.** Seven-zone values and the forecast come from a random walk
-   in `src/store.ts` and `Dashboard.tsx`, not from instruments.
+1. **Simulated data.** Seven-zone values come from a random walk in `src/store.ts`
+   and `Dashboard.tsx`, not from instruments. The 30-minute view is an illustrative
+   what-if projection (not a trained forecast): it extrapolates the current trend,
+   no model is fitted and no forecast error is measured.
 2. **Uncalibrated sensor.** One node, gas proxy only, no reference calibration, no
    PM2.5. Treat its output as a relative signal.
 3. **Placeholder economics.** The cost coefficients in the simulator, the
@@ -243,9 +248,10 @@ testable version lives in [docs/ROADMAP.md](docs/ROADMAP.md).
 
 ## Funding
 
-A Rs 1,00,000 plan for 20-25 field nodes, calibration and a written evaluation.
-Every line is a projection. Details and assumptions:
-[docs/FUNDING_AND_SUSTAINABILITY.md](docs/FUNDING_AND_SUSTAINABILITY.md).
+A Rs 1,00,000 plan for a **12-node** calibrated pilot and a written evaluation.
+Every line is a projection. The budgeted field node is about **Rs 3,500 including
+a PM2.5 sensor** — an estimate, to be confirmed by supplier quotes. Details and
+assumptions: [docs/FUNDING_AND_SUSTAINABILITY.md](docs/FUNDING_AND_SUSTAINABILITY.md).
 
 Total spent to date on hardware: **about Rs 2,000, self-funded**.
 

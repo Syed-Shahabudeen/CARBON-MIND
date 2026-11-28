@@ -22,12 +22,13 @@ simulated. See [SIMULATOR_METHOD.md](SIMULATOR_METHOD.md) for exactly how.
 - **Export report** (`src/components/reports/ReportGenerator.tsx`) builds a PDF
   client-side with jsPDF from whatever is currently in the store.
 
-## 2. Predictive forecast
+## 2. Illustrative 30-minute projection
 
 `src/components/dashboard/ForecastChart.tsx` draws two Recharts lines: a
 no-action path extrapolated from the current trend, and an intervention path
-derived from the simulator's reduction coefficients. Both are projections from a
-constant, not a fitted model.
+derived from the simulator's reduction coefficients. Both are illustrative
+what-if projections (not a trained forecast) from a constant, not a fitted model:
+the panel is labelled "30-MIN ILLUSTRATIVE PROJECTION" for that reason.
 
 ## 3. Causal attribution
 
