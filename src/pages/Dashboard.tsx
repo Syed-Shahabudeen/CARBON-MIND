@@ -504,7 +504,7 @@ export default function Dashboard() {
             <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
               <span style={{ fontSize: '11px', fontFamily: 'Rajdhani, sans-serif', color: '#666666', textTransform: 'uppercase', letterSpacing: '0.1em' }}>Active Intelligence</span>
               <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                <span style={{ fontSize: '1.6rem', fontFamily: 'Orbitron, sans-serif', fontWeight: 700, color: '#ff9500', lineHeight: 1 }}>VayuBot v4.0</span>
+                <span style={{ fontSize: '1.6rem', fontFamily: 'Orbitron, sans-serif', fontWeight: 700, color: '#ff9500', lineHeight: 1 }}>VayuBot</span>
                 <ShieldCheck style={{ width: '16px', height: '16px', color: '#00ff88' }} />
               </div>
             </div>

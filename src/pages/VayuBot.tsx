@@ -20,7 +20,7 @@ export default function VayuBot() {
   useEffect(() => {
     if (messages.length === 0 && !greetingRunning.current) {
       greetingRunning.current = true;
-      const greeting = "I am VayuBot, your Urban Intelligence Officer. I am currently monitoring 7 atmospheric zones in Chennai. Perungudi and Velachery are currently exceeding safe CO2 thresholds—how can I assist you with a municipal intervention strategy?";
+      const greeting = "I am VayuBot, your Urban Intelligence Officer. I am reading 7 simulated zones in Chennai. Perungudi and Velachery are above the poor-air threshold on the gas index—how can I assist you with a municipal intervention strategy?";
       addMessage({ id: Date.now().toString(), role: 'assistant', content: greeting });
       speakText(greeting);
     }
@@ -127,7 +127,7 @@ export default function VayuBot() {
         </div>
         <div>
           <h1 className="font-orbitron font-medium text-xl tracking-tight text-white mb-1 uppercase">VayuBot Intelligence</h1>
-          <p className="text-[9px] font-bold text-white/30 uppercase tracking-[0.3em]">Decision Intelligence Relay v4.0</p>
+          <p className="text-[9px] font-bold text-white/30 uppercase tracking-[0.3em]">Chat over the simulated zone data</p>
         </div>
       </div>
 

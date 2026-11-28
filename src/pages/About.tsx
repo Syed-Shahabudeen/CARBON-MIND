@@ -54,16 +54,16 @@ export default function About() {
         {/* The Pipeline */}
         <section className="space-y-20">
           <div className="flex flex-col items-center text-center space-y-4">
-            <h2 className="text-4xl font-orbitron font-medium text-white">The Neural Pipeline</h2>
+            <h2 className="text-4xl font-orbitron font-medium text-white">The Pipeline</h2>
             <div className="h-1 w-20 bg-carbon-primary rounded-full" />
           </div>
 
           <div className="relative grid grid-cols-1 md:grid-cols-2 gap-12 max-w-4xl mx-auto">
              {[
-               { step: '01', label: 'Atmospheric Capture', desc: 'Direct sensor fusion of molecular densities.', icon: Zap },
-               { step: '02', label: 'Neural Relay', desc: 'Edge processing via ESP32 telemetry systems.', icon: Cpu },
-               { step: '03', label: 'Decision Rendering', desc: 'High-fidelity reactive dashboard interface.', icon: LayoutDashboard },
-               { step: '04', label: 'Policy Synthesis', desc: 'AI-driven intervention and economic modeling.', icon: Bot },
+               { step: '01', label: 'Sense', desc: 'MQ-135 gas index, read by the ESP32.', icon: Zap },
+               { step: '02', label: 'Relay', desc: 'ESP32 posts readings, triggers local alerts.', icon: Cpu },
+               { step: '03', label: 'Decide', desc: 'Fixed thresholds sort each zone. No ML model.', icon: LayoutDashboard },
+               { step: '04', label: 'Advise', desc: 'Dashboard summary plus rule-based forecast.', icon: Bot },
              ].map((item, idx) => (
                <div key={item.step} className="p-10 organic-card border-none bg-white/[0.03] space-y-6">
                  <div className="flex items-center justify-between">
@@ -86,7 +86,7 @@ export default function About() {
               <div className="space-y-4">
                 <h3 className="text-3xl font-orbitron font-medium text-white">Hardware Core</h3>
                 <p className="text-sm font-light text-white/40 leading-relaxed">
-                  Our custom edge units use redundant ESP32 modules to ensure zero-latency atmosphere capture.
+                  The prototype node pairs one ESP32 with an MQ-135 gas sensor and a DHT11. There is no PM2.5 sensor yet.
                 </p>
               </div>
 
@@ -121,7 +121,7 @@ export default function About() {
                       animate={{ opacity: [0.3, 1, 0.3], scale: [0.8, 1.2, 0.8] }}
                       transition={{ duration: 3, repeat: Infinity }}
                     />
-                    <text x="200" y="210" textAnchor="middle" fill="white" fontSize="14" fontStyle="italic" fontWeight="300" fontFamily="Inter">Neural Unit</text>
+                    <text x="200" y="210" textAnchor="middle" fill="white" fontSize="14" fontStyle="italic" fontWeight="300" fontFamily="Inter">ESP32 Node</text>
                   </svg>
                </div>
                <div className="absolute bottom-8 right-8 text-[9px] font-mono text-white/10 uppercase tracking-widest">Protocol Architecture v1.4</div>
