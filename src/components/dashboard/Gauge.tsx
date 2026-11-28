@@ -8,15 +8,15 @@ interface GaugeProps {
   label: string;
 }
 
-function getPpmColor(ppm: number): string {
-  if (ppm <= 80) return '#00ff88';
-  if (ppm <= 120) return '#ffd60a';
+function getGasIndexColor(gasIndex: number): string {
+  if (gasIndex <= 80) return '#00ff88';
+  if (gasIndex <= 120) return '#ffd60a';
   return '#ff3b3b';
 }
 
-function getPpmGlow(ppm: number): string {
-  if (ppm <= 80) return 'drop-shadow(0 0 8px rgba(0,255,136,0.6))';
-  if (ppm <= 120) return 'drop-shadow(0 0 8px rgba(255,214,10,0.6))';
+function getGasIndexGlow(gasIndex: number): string {
+  if (gasIndex <= 80) return 'drop-shadow(0 0 8px rgba(0,255,136,0.6))';
+  if (gasIndex <= 120) return 'drop-shadow(0 0 8px rgba(255,214,10,0.6))';
   return 'drop-shadow(0 0 8px rgba(255,59,59,0.6))';
 }
 
@@ -33,8 +33,8 @@ export const Gauge = ({ value, max = 200, label }: GaugeProps) => {
   const fillPercent = Math.min(value / max, 1);
   const activeSegments = Math.round(fillPercent * segments);
 
-  const color = getPpmColor(value);
-  const glowFilter = getPpmGlow(value);
+  const color = getGasIndexColor(value);
+  const glowFilter = getGasIndexGlow(value);
 
   // Build a NON-REPEATING dasharray that draws exactly
   // activeSegments lit ticks, then a huge gap to stop.
@@ -117,7 +117,7 @@ export const Gauge = ({ value, max = 200, label }: GaugeProps) => {
           >
             {value}
           </motion.div>
-          <div className="text-[10px] text-white/30 font-bold tracking-[0.4em] mt-2 uppercase">PPM</div>
+          <div className="text-[10px] text-white/30 font-bold tracking-[0.4em] mt-2 uppercase">GAS INDEX</div>
         </div>
       </div>
     </div>

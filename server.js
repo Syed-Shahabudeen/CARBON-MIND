@@ -16,17 +16,17 @@ app.get('/favicon.ico', (req, res) => res.status(204).end());
 
 // These are the zones defined in CarbonMind's store.ts
 const INITIAL_ZONES = [
-  { id: 'ramapuram', name: 'Ramapuram', ppm: 88, status: 'FAIR' },
-  { id: 'velachery', name: 'Velachery', ppm: 148, status: 'MODERATE' },
-  { id: 'perungudi', name: 'Perungudi', ppm: 120, status: 'MODERATE' },
-  { id: 'arumbakkam', name: 'Arumbakkam', ppm: 125, status: 'FAIR' },
-  { id: 'alandur', name: 'Alandur', ppm: 93, status: 'FAIR' },
-  { id: 'tambaram', name: 'Tambaram', ppm: 73, status: 'GOOD' },
-  { id: 'tnagar', name: 'T. Nagar', ppm: 62, status: 'GOOD' },
+  { id: 'ramapuram', name: 'Ramapuram', gasIndex: 88, status: 'FAIR' },
+  { id: 'velachery', name: 'Velachery', gasIndex: 148, status: 'MODERATE' },
+  { id: 'perungudi', name: 'Perungudi', gasIndex: 120, status: 'MODERATE' },
+  { id: 'arumbakkam', name: 'Arumbakkam', gasIndex: 125, status: 'FAIR' },
+  { id: 'alandur', name: 'Alandur', gasIndex: 93, status: 'FAIR' },
+  { id: 'tambaram', name: 'Tambaram', gasIndex: 73, status: 'GOOD' },
+  { id: 'tnagar', name: 'T. Nagar', gasIndex: 62, status: 'GOOD' },
 ];
 
 function buildSystemPrompt(liveZones) {
-  const zoneCtx = liveZones.map(z => `${z.name}: ${z.ppm} PPM (${z.status})`).join(', ');
+  const zoneCtx = liveZones.map(z => `${z.name}: gas index ${z.gasIndex} (${z.status})`).join(', ');
   
   return `You are VayuBot, the Urban Intelligence Officer for CarbonMind.
 Your core mission is to provide environmental decision support for the city of Chennai.

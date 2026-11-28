@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security or leaked credential
+    url: mailto:syedshahabudeen133@gmail.com
+    about: Please report secrets and hardware safety issues privately, not in a public issue.

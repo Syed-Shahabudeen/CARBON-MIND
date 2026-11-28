@@ -21,7 +21,7 @@ function getStatusColor(status: string): string {
 // ── PDF REPORT GENERATOR ────────────────────────────────────────────────────
 // Professional multi-page PDF using jsPDF only — no html2canvas, no screenshots.
 // Helvetica throughout. White bg, teal/green/amber/red accents.
-function handleExport(zonesData: { id: string; name: string; ppm: number; status: string; aqi: number; causes: { name: string; value: number }[] }[]) {
+function handleExport(zonesData: { id: string; name: string; gasIndex: number; status: string; aqi: number; causes: { name: string; value: number }[] }[]) {
   import('jspdf').then(({ jsPDF }) => {
     const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
     const W = 210;
@@ -59,8 +59,8 @@ function handleExport(zonesData: { id: string; name: string; ppm: number; status
     const dateStr = `${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()} at ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')} ${now.getHours() >= 12 ? 'pm' : 'am'}`;
 
     // ── Sorted zones ────────────────────────────────────────────────────────
-    const sorted = [...zonesData].sort((a, b) => b.ppm - a.ppm);
-    const avgPPM = Math.round(zonesData.reduce((s, z) => s + z.ppm, 0) / zonesData.length);
+    const sorted = [...zonesData].sort((a, b) => b.gasIndex - a.gasIndex);
+    const avgGasIndex = Math.round(zonesData.reduce((s, z) => s + z.gasIndex, 0) / zonesData.length);
     const worst = sorted[0];
     const best = sorted[sorted.length - 1];
     const totalPages = 2;
@@ -81,7 +81,7 @@ function handleExport(zonesData: { id: string; name: string; ppm: number; status
       // Top Right
       pdf.setFontSize(8);
       pdf.text(`Generated: ${dateStr}`, W - M, 16, { align: 'right' });
-      pdf.text(`Live Sensor: ${avgPPM} PPM`, W - M, 21, { align: 'right' });
+      pdf.text(`Live Sensor: ${avgGasIndex} GAS INDEX`, W - M, 21, { align: 'right' });
 
       // Horizontal Rule
       draw(NAVY);
@@ -118,7 +118,7 @@ function handleExport(zonesData: { id: string; name: string; ppm: number; status
 
     // Table column headers
     const colX = [M, M + 14, M + 50, M + 80, M + 112, M + 140];
-    const colLabels = ['Rank', 'Zone', 'PPM', 'Status', 'AQI', 'Trend'];
+    const colLabels = ['Rank', 'Zone', 'GAS INDEX', 'Status', 'AQI', 'Trend'];
     fill(NAVY);
     pdf.rect(M, y - 3, CW, 10, 'F');
     txt(WHITE);
@@ -141,7 +141,7 @@ function handleExport(zonesData: { id: string; name: string; ppm: number; status
       pdf.text(zone.name, colX[1] + 2, y + 4);
 
       pdf.setFont('helvetica', 'normal');
-      pdf.text(String(Math.round(zone.ppm)), colX[2] + 2, y + 4);
+      pdf.text(String(Math.round(zone.gasIndex)), colX[2] + 2, y + 4);
 
       const sc = statusCol(zone.status);
       txt(sc);
@@ -171,14 +171,14 @@ function handleExport(zonesData: { id: string; name: string; ppm: number; status
     txt(TEXT);
     pdf.setFont('helvetica', 'normal');
     pdf.setFontSize(10);
-    const aboveThreshold = zonesData.filter(z => z.ppm > 120).length;
-    const overallTrend = avgPPM > 100 ? 'Rising - Action Required' : 'Stable';
+    const aboveThreshold = zonesData.filter(z => z.gasIndex > 120).length;
+    const overallTrend = avgGasIndex > 100 ? 'Rising - Action Required' : 'Stable';
     const bullets = [
-      `Most Polluted Zone: ${worst.name} (${Math.round(worst.ppm)} PPM)`,
-      `Cleanest Zone: ${best.name} (${Math.round(best.ppm)} PPM)`,
-      `Live Room Sensor: ${avgPPM} PPM (Stable)`,
-      `Average City PPM: ${avgPPM} PPM`,
-      `Zones Above 120 PPM: ${aboveThreshold} of 7`,
+      `Most Polluted Zone: ${worst.name} (${Math.round(worst.gasIndex)} GAS INDEX)`,
+      `Cleanest Zone: ${best.name} (${Math.round(best.gasIndex)} GAS INDEX)`,
+      `Live Sensor: gas index ${avgGasIndex} (simulated)`,
+      `Average City Gas Index: ${avgGasIndex}`,
+      `Zones Above 120 GAS INDEX: ${aboveThreshold} of 7`,
       `Overall Trend: ${overallTrend}`,
     ];
     bullets.forEach(b => {
@@ -299,31 +299,31 @@ function handleExport(zonesData: { id: string; name: string; ppm: number; status
 }
 
 export default function Dashboard() {
-  const { zones, selectedZoneId, selectZone, updateZonePpm } = useStore();
+  const { zones, selectedZoneId, selectZone, updateZoneGasIndex } = useStore();
   const selectedZone = zones.find(z => z.id === selectedZoneId) || zones[0];
 
-  // MQTT gauge always mirrors Ramapuram — pinned independently of selectedZone
+  // Live gauge always mirrors Ramapuram — pinned independently of selectedZone
   const ramapuramZone = zones.find(z => z.id === 'ramapuram') || zones[0];
-  const mqttPpm = ramapuramZone.ppm;
-  const mqttStatus =
-    mqttPpm > 200 ? 'CRITICAL' :
-    mqttPpm > 130 ? 'MODERATE' :
-    mqttPpm > 80  ? 'FAIR' :
+  const liveGasIndex = ramapuramZone.gasIndex;
+  const liveStatus =
+    liveGasIndex > 200 ? 'CRITICAL' :
+    liveGasIndex > 130 ? 'MODERATE' :
+    liveGasIndex > 80  ? 'FAIR' :
                     'GOOD';
 
   useEffect(() => {
     const timer = setInterval(() => {
       zones.forEach(zone => {
         const offset = Math.floor(Math.random() * 5) - 2; 
-        updateZonePpm(zone.id, zone.ppm + offset);
+        updateZoneGasIndex(zone.id, zone.gasIndex + offset);
       });
     }, 3500);
     return () => clearInterval(timer);
-  }, [zones, updateZonePpm]);
+  }, [zones, updateZoneGasIndex]);
 
-  // Sort zones by PPM descending (most polluted first)
+  // Sort zones by GAS INDEX descending (most polluted first)
   const sortedZones = useMemo(
-    () => [...zones].sort((a, b) => b.ppm - a.ppm),
+    () => [...zones].sort((a, b) => b.gasIndex - a.gasIndex),
     [zones]
   );
 
@@ -332,7 +332,7 @@ export default function Dashboard() {
     const items = zones.map(zone => ({
       name: zone.name,
       status: zone.status,
-      ppm: zone.ppm,
+      gasIndex: zone.gasIndex,
       color: getStatusColor(zone.status),
     }));
     // Duplicate for seamless marquee scroll
@@ -377,7 +377,7 @@ export default function Dashboard() {
             >
               <span style={{ color: item.color }}>●&nbsp;</span>
               <span style={{ color: item.color }}>{item.name}</span>
-              <span style={{ color: item.color }}>&nbsp;&nbsp;{item.status}&nbsp;&nbsp;{item.ppm} ppm</span>
+              <span style={{ color: item.color }}>&nbsp;&nbsp;{item.status}&nbsp;&nbsp;index {item.gasIndex}</span>
               <span style={{ color: '#00ff88', opacity: 0.4 }}>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;◆&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
             </span>
           ))}
@@ -387,7 +387,7 @@ export default function Dashboard() {
       {/* Content area with padding */}
       <div className="flex flex-col gap-6 p-6">
 
-        {/* TOP ROW: Zone Grid - auto-sorted by PPM descending */}
+        {/* TOP ROW: Zone Grid - auto-sorted by GAS INDEX descending */}
         <LayoutGroup>
           <div className="grid grid-cols-2 lg:grid-cols-4 xl:grid-cols-7 gap-3">
             {sortedZones.map((zone) => (
@@ -404,32 +404,32 @@ export default function Dashboard() {
         {/* MAIN INTELLIGENCE GRID: 3 Equal Panels */}
         <div className="grid grid-cols-1 xl:grid-cols-3 gap-6 flex-grow">
           
-          {/* PANEL 1: LIVE SENSOR — pinned to Ramapuram */}
+          {/* PANEL 1: LIVE SENSOR (SIMULATED) — pinned to Ramapuram */}
           <div className="panel-card flex flex-col items-center justify-between border-carbon-primary/10">
              <div className="w-full">
-                <div className="panel-title" style={{ fontSize: '13px', letterSpacing: '0.12em', color: '#00ff88' }}>LIVE MQTT SENSOR</div>
+                <div className="panel-title" style={{ fontSize: '13px', letterSpacing: '0.12em', color: '#00ff88' }}>LIVE SENSOR — SIMULATED</div>
              </div>
 
              <div className="flex-grow flex items-center justify-center py-10 w-full">
-                <Gauge value={mqttPpm} label="Real-time" />
+                <Gauge value={liveGasIndex} label="Real-time" />
              </div>
 
              <div className="w-full space-y-8">
                 <div className="flex flex-col items-center gap-4">
-                   {/* Status badge — derived from Ramapuram PPM thresholds */}
+                   {/* Status badge — derived from Ramapuram GAS INDEX thresholds */}
                    <div style={{
                      padding: '8px 20px',
                      border: `1.5px solid ${
-                       mqttStatus === 'CRITICAL' ? '#ff3b3b' :
-                       mqttStatus === 'MODERATE' ? '#ff9500' :
-                       mqttStatus === 'FAIR'     ? '#ffd60a' :
+                       liveStatus === 'CRITICAL' ? '#ff3b3b' :
+                       liveStatus === 'MODERATE' ? '#ff9500' :
+                       liveStatus === 'FAIR'     ? '#ffd60a' :
                                                    '#00ff88'
                      }`,
                      borderRadius: '8px',
                      backgroundColor: `${
-                       mqttStatus === 'CRITICAL' ? 'rgba(255,59,59,0.05)' :
-                       mqttStatus === 'MODERATE' ? 'rgba(255,149,0,0.05)' :
-                       mqttStatus === 'FAIR'     ? 'rgba(255,214,10,0.05)' :
+                       liveStatus === 'CRITICAL' ? 'rgba(255,59,59,0.05)' :
+                       liveStatus === 'MODERATE' ? 'rgba(255,149,0,0.05)' :
+                       liveStatus === 'FAIR'     ? 'rgba(255,214,10,0.05)' :
                                                    'rgba(0,255,136,0.05)'
                      }`,
                    }}>
@@ -439,16 +439,16 @@ export default function Dashboard() {
                        fontWeight: 700,
                        letterSpacing: '0.2em',
                        color:
-                         mqttStatus === 'CRITICAL' ? '#ff3b3b' :
-                         mqttStatus === 'MODERATE' ? '#ff9500' :
-                         mqttStatus === 'FAIR'     ? '#ffd60a' :
+                         liveStatus === 'CRITICAL' ? '#ff3b3b' :
+                         liveStatus === 'MODERATE' ? '#ff9500' :
+                         liveStatus === 'FAIR'     ? '#ffd60a' :
                                                      '#00ff88',
                      }}>
-                       {mqttStatus === 'GOOD' ? 'SYSTEM STABLE' : mqttStatus}
+                       {liveStatus === 'GOOD' ? 'SYSTEM STABLE' : liveStatus}
                      </span>
                    </div>
                    <p className="text-[10px] text-white/30 text-center uppercase tracking-widest leading-relaxed max-w-[300px]">
-                     Ramapuram IoT node — real-time carbon density feed.
+                     Ramapuram zone, simulated feed. No physical node is attached to this build.
                    </p>
                 </div>
              </div>

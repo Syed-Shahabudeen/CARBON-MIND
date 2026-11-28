@@ -8,17 +8,17 @@ import { cn } from '../lib/utils';
 
 export default function Home() {
   const navigate = useNavigate();
-  const { zones, updateZonePpm } = useStore();
+  const { zones, updateZoneGasIndex } = useStore();
 
   useEffect(() => {
     const timer = setInterval(() => {
       zones.forEach(zone => {
         const offset = Math.floor(Math.random() * 9) - 4; 
-        updateZonePpm(zone.id, zone.ppm + offset);
+        updateZoneGasIndex(zone.id, zone.gasIndex + offset);
       });
     }, 4000);
     return () => clearInterval(timer);
-  }, [zones, updateZonePpm]);
+  }, [zones, updateZoneGasIndex]);
 
   return (
     <div className="min-h-[calc(100vh-80px)] flex flex-col relative overflow-hidden bg-carbon-bg">
@@ -132,8 +132,8 @@ export default function Home() {
           >
             <div className="mb-4 text-[9px] text-white/30 font-mono font-bold tracking-widest uppercase">Live Telemetry</div>
             <div className="flex items-end gap-3">
-              <span className="text-5xl font-mono font-black text-carbon-primary leading-none tracking-tighter">{zones[0].ppm}</span>
-              <span className="text-[10px] text-white/20 uppercase font-black tracking-[0.2em] font-mono mb-1">CO2 / PPM</span>
+              <span className="text-5xl font-mono font-black text-carbon-primary leading-none tracking-tighter">{zones[0].gasIndex}</span>
+              <span className="text-[10px] text-white/20 uppercase font-black tracking-[0.2em] font-mono mb-1">CO2 / GAS INDEX</span>
             </div>
           </motion.div>
         </div>
@@ -146,7 +146,7 @@ export default function Home() {
             <div key={`${z.id}-${idx}`} className="flex items-center gap-6">
               <span className="text-white/30 font-orbitron font-bold text-[10px] tracking-[0.3em] uppercase">{z.name}</span>
               <div className="w-[1px] h-3 bg-white/10" />
-              <span className="text-white font-mono font-bold text-sm tracking-tighter">{z.ppm} <span className="text-[9px] text-white/30 font-medium tracking-widest">PPM</span></span>
+              <span className="text-white font-mono font-bold text-sm tracking-tighter">{z.gasIndex} <span className="text-[9px] text-white/30 font-medium tracking-widest">GAS INDEX</span></span>
             </div>
           ))}
         </div>

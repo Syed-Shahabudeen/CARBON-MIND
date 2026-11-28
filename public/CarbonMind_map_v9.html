@@ -184,7 +184,7 @@ body::before{
 .rank-row:hover{background:rgba(0,255,136,0.06);border-color:rgba(0,255,136,0.2)}
 .rank-num{font-family:'Orbitron',monospace;font-size:9px;color:rgba(0,255,136,0.3);width:14px;flex-shrink:0}
 .rank-name{font-family:'Rajdhani',sans-serif;font-size:12px;font-weight:600;flex:1}
-.rank-ppm{font-family:'Orbitron',monospace;font-size:10px}
+.rank-gasIndex{font-family:'Orbitron',monospace;font-size:10px}
 .rank-bar-track{width:50px;height:3px;background:rgba(255,255,255,0.07);border-radius:2px;overflow:hidden;flex-shrink:0}
 .rank-bar-fill{height:100%;border-radius:2px;transition:width 0.5s}
 .rank-delta{font-family:'Share Tech Mono',monospace;font-size:9px;width:28px;text-align:right;flex-shrink:0}
@@ -288,7 +288,7 @@ body::before{
 .popup-inner{padding:16px;min-width:260px}
 .popup-zone{font-family:'Orbitron',monospace;font-size:17px;font-weight:900;color:#fff;margin-bottom:2px}
 .popup-coords{font-family:'Share Tech Mono',monospace;font-size:8px;color:rgba(0,255,136,0.35);margin-bottom:8px}
-.popup-ppm{font-family:'Orbitron',monospace;font-size:30px;font-weight:900;margin-bottom:6px;line-height:1}
+.popup-gasIndex{font-family:'Orbitron',monospace;font-size:30px;font-weight:900;margin-bottom:6px;line-height:1}
 .urgency-badge{display:inline-block;padding:3px 10px;border-radius:1px;font-family:'Share Tech Mono',monospace;font-size:9px;font-weight:700;letter-spacing:1.5px;margin-bottom:10px}
 .popup-section{font-size:9px;font-family:'Share Tech Mono',monospace;color:rgba(0,255,136,0.4);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:5px;margin-top:10px}
 .bar-row{display:flex;align-items:center;gap:6px;margin-bottom:4px;font-family:'Rajdhani',sans-serif;font-size:11.5px}
@@ -450,8 +450,8 @@ body::before{
 #context-rec .rec-title{font-family:'Orbitron',monospace;font-size:8px;color:var(--accent);letter-spacing:1px;margin-bottom:4px}
 #context-rec .rec-impact{font-family:'Orbitron',monospace;font-size:10px;font-weight:700;margin-top:4px}
 
-/* ════════ RANK PANEL PPM LIVE FLASH ════════ */
-.rank-ppm-live{transition:opacity 0.15s}
+/* ════════ RANK PANEL GAS INDEX LIVE FLASH ════════ */
+.rank-gasIndex-live{transition:opacity 0.15s}
 </style>
 </head>
 <body>
@@ -470,7 +470,7 @@ body::before{
   <div id="live-dot"></div>
   <div class="stat-block">
     <div class="stat-label">Chennai Avg</div>
-    <div class="stat-value" id="stat-avg">— ppm</div>
+    <div class="stat-value" id="stat-avg">— index</div>
   </div>
   <div class="stat-block">
     <div class="stat-label">Critical Zone</div>
@@ -546,7 +546,7 @@ body::before{
     <div class="health-stat-row"><span class="health-key">AQI PEAK</span><span class="health-val" id="hstat-aqi">—</span></div>
   </div>
   <div class="sparkline-wrap">
-    <div class="spark-label">30-MIN AVG PPM HISTORY</div>
+    <div class="spark-label">30-MIN AVG GAS INDEX HISTORY</div>
     <canvas id="avg-sparkline"></canvas>
   </div>
 </div>
@@ -577,11 +577,11 @@ body::before{
   <!-- SCROLLABLE MIDDLE: all action buttons + extras -->
   <div id="int-scroll">
     <div style="height:6px"></div>
-    <button class="int-btn" onclick="intervene('trees')"><span class="emoji">🌳</span>Add 500 Trees <span style="font-size:8px;opacity:0.5;margin-left:auto">−30 ppm</span></button>
-    <button class="int-btn" onclick="intervene('trucks')"><span class="emoji">🚌</span>Reroute Trucks — NH716 <span style="font-size:8px;opacity:0.5;margin-left:auto">−20 ppm</span></button>
-    <button class="int-btn" onclick="intervene('industry')"><span class="emoji">🏭</span>Industrial Scrubbing <span style="font-size:8px;opacity:0.5;margin-left:auto">−55 ppm</span></button>
-    <button class="int-btn" onclick="intervene('ev')"><span class="emoji">⚡</span>EV Transition Push <span style="font-size:8px;opacity:0.5;margin-left:auto">−25 ppm</span></button>
-    <button class="int-btn" onclick="intervene('signals')"><span class="emoji">🚦</span>AI Traffic Signals <span style="font-size:8px;opacity:0.5;margin-left:auto">−15 ppm</span></button>
+    <button class="int-btn" onclick="intervene('trees')"><span class="emoji">🌳</span>Add 500 Trees <span style="font-size:8px;opacity:0.5;margin-left:auto">−30 index</span></button>
+    <button class="int-btn" onclick="intervene('trucks')"><span class="emoji">🚌</span>Reroute Trucks — NH716 <span style="font-size:8px;opacity:0.5;margin-left:auto">−20 index</span></button>
+    <button class="int-btn" onclick="intervene('industry')"><span class="emoji">🏭</span>Industrial Scrubbing <span style="font-size:8px;opacity:0.5;margin-left:auto">−55 index</span></button>
+    <button class="int-btn" onclick="intervene('ev')"><span class="emoji">⚡</span>EV Transition Push <span style="font-size:8px;opacity:0.5;margin-left:auto">−25 index</span></button>
+    <button class="int-btn" onclick="intervene('signals')"><span class="emoji">🚦</span>AI Traffic Signals <span style="font-size:8px;opacity:0.5;margin-left:auto">−15 index</span></button>
     <button class="int-btn" onclick="openForecastModalZone(document.getElementById('int-zone-select').value)"><span class="emoji">📈</span>View 30-Min Forecast</button>
     <button class="auto-opt-btn" onclick="autoOptimize()" style="margin-bottom:8px">⬡ AI AUTO-OPTIMIZE ALL ZONES</button>
     <div style="font-family:'Share Tech Mono',monospace;font-size:8px;color:rgba(0,255,136,0.35);margin-bottom:5px;letter-spacing:1px">SENSITIVE ZONES:</div>
@@ -646,7 +646,7 @@ body::before{
 </div>
 
 <!-- NO ACTION SIM BADGE -->
-<div id="noaction-badge">⚠ NO-ACTION MODE: CO₂ RISING — PROJECTED +<span id="noaction-ppm">0</span> ppm IN 30 MIN</div>
+<div id="noaction-badge">⚠ NO-ACTION MODE: CO₂ RISING — PROJECTED +<span id="noaction-gasIndex">0</span> index in 30 min</div>
 
 <!-- TICKER -->
 <div id="ticker-wrap"><div id="ticker-track"></div></div>
@@ -673,11 +673,11 @@ body::before{
       <div class="forecast-results">
         <div class="fc-result" style="background:rgba(255,34,68,0.08);border:1px solid rgba(255,34,68,0.2)">
           <div class="fc-result-label" style="color:rgba(255,100,100,0.7)">NO ACTION</div>
-          <div class="fc-result-val" style="color:#ff3b3b" id="fc-noval">+32 ppm</div>
+          <div class="fc-result-val" style="color:#ff3b3b" id="fc-noval">+32 index</div>
         </div>
         <div class="fc-result" style="background:rgba(0,255,136,0.06);border:1px solid rgba(0,255,136,0.2)">
           <div class="fc-result-label" style="color:rgba(0,255,136,0.7)">INTERVENTION</div>
-          <div class="fc-result-val" style="color:#00ff88" id="fc-intval">−68 ppm</div>
+          <div class="fc-result-val" style="color:#00ff88" id="fc-intval">−68 index</div>
         </div>
       </div>
     </div>
@@ -689,25 +689,25 @@ body::before{
 // DATA
 // ════════════════════════════════════════════════════════════
 const ZONES = [
-  {id:'ramapuram',  name:'Ramapuram',   lat:13.0358, lng:80.1818, ppm:88,  level:'WATCH',    base:88,  aqi:65,
+  {id:'ramapuram',  name:'Ramapuram',   lat:13.0358, lng:80.1818, gasIndex:88,  level:'WATCH',    base:88,  aqi:65,
    sources:[{label:'Vehicles',pct:52},{label:'Commercial',pct:30},{label:'Domestic',pct:18}],
    rec:'Implement signal-sync traffic corridors.',cost:22},
-  {id:'velachery',  name:'Velachery',   lat:12.9815, lng:80.2180, ppm:148, level:'MODERATE', base:148, aqi:121,
+  {id:'velachery',  name:'Velachery',   lat:12.9815, lng:80.2180, gasIndex:148, level:'MODERATE', base:148, aqi:121,
    sources:[{label:'Vehicles',pct:62},{label:'Domestic',pct:24},{label:'Commercial',pct:14}],
    rec:'Expand EV bus lanes, restrict diesel vehicles.',cost:67},
-  {id:'perungudi',  name:'Perungudi',   lat:12.9574, lng:80.2455, ppm:120, level:'MODERATE', base:120, aqi:134,
+  {id:'perungudi',  name:'Perungudi',   lat:12.9574, lng:80.2455, gasIndex:120, level:'MODERATE', base:120, aqi:134,
    sources:[{label:'IT Parks',pct:44},{label:'Traffic',pct:38},{label:'Waste',pct:18}],
    rec:'Mandate DG set alternatives in IT corridors.',cost:82},
-  {id:'arumbakkam', name:'Arumbakkam',  lat:13.0724, lng:80.2090, ppm:125, level:'MODERATE', base:125, aqi:87,
+  {id:'arumbakkam', name:'Arumbakkam',  lat:13.0724, lng:80.2090, gasIndex:125, level:'MODERATE', base:125, aqi:87,
    sources:[{label:'Vehicles',pct:55},{label:'Commercial',pct:30},{label:'Domestic',pct:15}],
    rec:'Implement odd-even traffic scheme.',cost:31},
-  {id:'alandur',    name:'Alandur',     lat:13.0001, lng:80.2057, ppm:93,  level:'WATCH',    base:93,  aqi:102,
+  {id:'alandur',    name:'Alandur',     lat:13.0001, lng:80.2057, gasIndex:93,  level:'WATCH',    base:93,  aqi:102,
    sources:[{label:'Metro Ops',pct:40},{label:'Vehicles',pct:42},{label:'Shops',pct:18}],
    rec:'Transition depot vehicles to CNG/EV.',cost:44},
-  {id:'tambaram',   name:'Tambaram',    lat:12.9249, lng:80.1000, ppm:73,  level:'GOOD',     base:73,  aqi:61,
+  {id:'tambaram',   name:'Tambaram',    lat:12.9249, lng:80.1000, gasIndex:73,  level:'GOOD',     base:73,  aqi:61,
    sources:[{label:'Domestic',pct:50},{label:'Vehicles',pct:35},{label:'Agri',pct:15}],
    rec:'Maintain green buffer zones.',cost:12},
-  {id:'tnagar',     name:'T. Nagar',    lat:13.0418, lng:80.2341, ppm:62,  level:'GOOD',     base:62,  aqi:44,
+  {id:'tnagar',     name:'T. Nagar',    lat:13.0418, lng:80.2341, gasIndex:62,  level:'GOOD',     base:62,  aqi:44,
    sources:[{label:'Commercial',pct:48},{label:'Traffic',pct:38},{label:'Domestic',pct:14}],
    rec:'Green parking and pedestrian zones.',cost:18},
 ];
@@ -730,10 +730,14 @@ let ringMode=0;
 // ════════════════════════════════════════════════════════════
 // MAP INIT
 // ════════════════════════════════════════════════════════════
-const map = L.map('map',{zoomControl:false,attributionControl:false}).setView([13.0200,80.1900],12);
+const map = L.map('map',{zoomControl:false,attributionControl:true}).setView([13.0200,80.1900],12);
 L.control.zoom({position:'bottomright'}).addTo(map);
-L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{
-  maxZoom:19,subdomains:'abcd'
+// Dark basemap that does not need an API key. CARTO's dark_all now stamps tiles
+// with "API KEY REQUIRED" unless a key is supplied, so the basemap is Esri's
+// Dark Gray Canvas, which is keyless and carries a required attribution.
+L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',{
+  maxZoom:16,
+  attribution:'Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors'
 }).addTo(map);
 
 // ════════════════════════════════════════════════════════════
@@ -759,7 +763,7 @@ function smokeHTML(zone){
   <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;border:1.5px solid ${c};animation:outerPulse 3s infinite;opacity:0.4"></div>
   <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:36px;height:36px;border-radius:50%;border:1px solid ${c};animation:midPulse 2s 0.4s infinite;opacity:0.4"></div>
   <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:16px;height:16px;border-radius:50%;background:${c};box-shadow:0 0 14px ${c},0 0 28px ${c}44,0 0 50px ${c}22"></div>
-  <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:'Share Tech Mono',monospace;font-size:7px;color:rgba(255,255,255,0.9);text-align:center;width:60px;margin-top:20px;pointer-events:none">${Math.round(zone.ppm)}</div>
+  <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:'Share Tech Mono',monospace;font-size:7px;color:rgba(255,255,255,0.9);text-align:center;width:60px;margin-top:20px;pointer-events:none">${Math.round(zone.gasIndex)}</div>
   ${particles}
 </div>`;
 }
@@ -774,7 +778,7 @@ ZONES.forEach(z=>{
   markers[z.id]=m;
 
   const col=COLORS[z.level];
-  const r=Math.round(RADII[z.level]*(z.ppm/300));
+  const r=Math.round(RADII[z.level]*(z.gasIndex/300));
   const c=L.circle([z.lat,z.lng],{radius:r,color:'none',fillColor:col,fillOpacity:0.10,interactive:false}).addTo(map);
   circles[z.id]=c;
 
@@ -789,11 +793,11 @@ ZONES.forEach(z=>{
 const driftLines=[];
 // FIX 3: All 7 zones connected in a ring — no isolated markers.
 // Colors use FIX 2 palette (red/yellow/green only).
-// Color is picked dynamically from the higher-PPM zone at draw time.
+// Color is picked dynamically from the higher-GAS INDEX zone at draw time.
 function getDriftColor(fromId,toId){
   const zf=ZONES.find(z=>z.id===fromId);
   const zt=ZONES.find(z=>z.id===toId);
-  const higher=zf&&zt?(zf.ppm>=zt.ppm?zf:zt):(zf||zt);
+  const higher=zf&&zt?(zf.gasIndex>=zt.gasIndex?zf:zt):(zf||zt);
   return higher?COLORS[higher.level]:'#00ff88';
 }
 const driftDefs=[
@@ -824,23 +828,23 @@ let activePopup=null;
 function openPopup(zone,marker){
   if(activePopup)map.closePopup(activePopup);
   const c=COLORS[zone.level];
-  const trend=zone.ppm>zone.base?'↑ RISING':'↓ FALLING';
-  const trendColor=zone.ppm>zone.base?'#ff5566':'#00ff88';
-  const pred=Math.round(zone.ppm*(1+(zone.ppm>zone.base?0.07:-0.04)));
+  const trend=zone.gasIndex>zone.base?'↑ RISING':'↓ FALLING';
+  const trendColor=zone.gasIndex>zone.base?'#ff5566':'#00ff88';
+  const pred=Math.round(zone.gasIndex*(1+(zone.gasIndex>zone.base?0.07:-0.04)));
   const bars=zone.sources.map(s=>`
     <div class="bar-row">
       <div class="bar-label">${s.label}</div>
       <div class="bar-track"><div class="bar-fill" style="width:${s.pct}%;background:${c}88"></div></div>
       <div class="bar-pct">${s.pct}%</div>
     </div>`).join('');
-  const aqiVal=Math.round(zone.ppm*0.9+Math.random()*10);
+  const aqiVal=Math.round(zone.gasIndex*0.9+Math.random()*10);
   const rh=Math.round(65+Math.random()*20);
   const tempC=Math.round(29+Math.random()*6);
   const content=`
 <div class="popup-inner">
   <div class="popup-zone">${zone.name}</div>
   <div class="popup-coords">${zone.lat.toFixed(4)}°N, ${zone.lng.toFixed(4)}°E · ZONE ${zone.id.toUpperCase()}</div>
-  <div class="popup-ppm" style="color:${c}">${Math.round(zone.ppm)}<span style="font-size:13px;opacity:0.5"> ppm</span></div>
+  <div class="popup-gasIndex" style="color:${c}">${Math.round(zone.gasIndex)}<span style="font-size:13px;opacity:0.5"> index</span></div>
   <div><span class="urgency-badge" style="background:${c}18;color:${c};border:1px solid ${c}44">${LEVEL_NAMES_FULL[zone.level]}</span></div>
   <div class="popup-aqi-row">
     <div class="aqi-chip"><div class="aqi-chip-label">AQI</div><div class="aqi-chip-val" style="color:${c}">${aqiVal}</div></div>
@@ -852,7 +856,7 @@ function openPopup(zone,marker){
   ${bars}
   <div class="popup-section">30-Min Prediction</div>
   <div class="popup-pred">
-    <span style="font-family:'Orbitron',monospace;font-size:16px;color:${trendColor}">${pred} ppm</span>
+    <span style="font-family:'Orbitron',monospace;font-size:16px;color:${trendColor}">${pred} index</span>
     <span style="color:rgba(200,252,230,0.4);font-size:10px;font-family:'Share Tech Mono',monospace">projected</span>
   </div>
   <div class="popup-section">Recommended Action</div>
@@ -876,10 +880,10 @@ function deploySOS(name){
 // ════════════════════════════════════════════════════════════
 // LIVE DATA SIMULATION
 // ════════════════════════════════════════════════════════════
-function updatePPM(){
+function updateGasIndex(){
   ZONES.forEach(z=>{
-    const delta=Math.round((Math.random()*10-5)*(z.ppm/100));
-    z.ppm=Math.max(40,z.ppm+delta);
+    const delta=Math.round((Math.random()*10-5)*(z.gasIndex/100));
+    z.gasIndex=Math.max(40,z.gasIndex+delta);
     updateZoneLevel(z);
   });
   updateStats();
@@ -891,9 +895,9 @@ function updatePPM(){
 
 function updateZoneLevel(z){
   // FIX 2: align thresholds with Dashboard: GOOD <81, WATCH 81-120 (#ffd60a), MODERATE 121+ (#ff3b3b), CRITICAL 200+ (#ff3b3b)
-  if(z.ppm>=200)z.level='CRITICAL';
-  else if(z.ppm>=121)z.level='MODERATE';
-  else if(z.ppm>=81)z.level='WATCH';
+  if(z.gasIndex>=200)z.level='CRITICAL';
+  else if(z.gasIndex>=121)z.level='MODERATE';
+  else if(z.gasIndex>=81)z.level='WATCH';
   else z.level='GOOD';
 }
 
@@ -901,7 +905,7 @@ function redrawCircles(){
   ZONES.forEach(z=>{
     const c=circles[z.id];
     const col=COLORS[z.level];
-    const r=Math.round(RADII[z.level]*(z.ppm/300));
+    const r=Math.round(RADII[z.level]*(z.gasIndex/300));
     c.setStyle({fillColor:col});
     c.setRadius(r);
     if(currentView!=='heat'){
@@ -926,15 +930,15 @@ function triggerSpike(){
   if(spikeActive)return;
   spikeActive=true;
   const z=ZONES[Math.floor(Math.random()*ZONES.length)];
-  const origPPM=z.ppm;
+  const origGasIndex=z.gasIndex;
   const spike=(45+Math.random()*50)|0;
-  z.ppm+=spike;
+  z.gasIndex+=spike;
   updateZoneLevel(z);redrawCircles();
   flashScreen();playBeep();
-  showAlert(`⚠ CRITICAL SPIKE — ${z.name.toUpperCase()} — ${Math.round(z.ppm)} ppm`);
+  showAlert(`⚠ CRITICAL SPIKE — ${z.name.toUpperCase()} — ${Math.round(z.gasIndex)} index`);
   updateStats();updateRankPanel();updateHealthPanel();
   setTimeout(()=>{
-    z.ppm=origPPM;updateZoneLevel(z);redrawCircles();
+    z.gasIndex=origGasIndex;updateZoneLevel(z);redrawCircles();
     hideAlert();spikeActive=false;updateStats();updateRankPanel();updateHealthPanel();
   },20000);
 }
@@ -969,13 +973,13 @@ function addFeedLine(){
   const z=ZONES[Math.floor(Math.random()*ZONES.length)];
   const now=new Date();
   const t=`${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}:${String(now.getSeconds()).padStart(2,'0')}`;
-  const trend=z.ppm>z.base?'↑ rising':'↓ falling';
+  const trend=z.gasIndex>z.base?'↑ rising':'↓ falling';
   const line=document.createElement('div');
   line.className='feed-line';
   line.style.borderColor=COLORS[z.level];
   line.style.color=COLORS[z.level];
-  const noiseVal=(Math.round(z.ppm)+(Math.random()*4-2)|0);
-  line.textContent=`${t} · ${z.name.padEnd(11)} · ${noiseVal} ppm · ${trend}`;
+  const noiseVal=(Math.round(z.gasIndex)+(Math.random()*4-2)|0);
+  line.textContent=`${t} · ${z.name.padEnd(11)} · ${noiseVal} index · ${trend}`;
   feed.insertBefore(line,feed.firstChild);
   while(feed.children.length>10)feed.removeChild(feed.lastChild);
 }
@@ -984,15 +988,15 @@ function addFeedLine(){
 // STATS BAR
 // ════════════════════════════════════════════════════════════
 function updateStats(){
-  const avg=Math.round(ZONES.reduce((s,z)=>s+z.ppm,0)/ZONES.length);
-  document.getElementById('stat-avg').textContent=avg+' ppm';
+  const avg=Math.round(ZONES.reduce((s,z)=>s+z.gasIndex,0)/ZONES.length);
+  document.getElementById('stat-avg').textContent=avg+' gasIndex';
   sparkHistory.push(avg);if(sparkHistory.length>30)sparkHistory.shift();
   drawSparkline();
-  const crit=ZONES.reduce((m,z)=>z.ppm>m.ppm?z:m,ZONES[0]);
-  document.getElementById('stat-critical').textContent=`${crit.name} · ${Math.round(crit.ppm)}`;
+  const crit=ZONES.reduce((m,z)=>z.gasIndex>m.gasIndex?z:m,ZONES[0]);
+  document.getElementById('stat-critical').textContent=`${crit.name} · ${Math.round(crit.gasIndex)}`;
   const now=new Date();
   document.getElementById('stat-time').textContent=`${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}:${String(now.getSeconds()).padStart(2,'0')}`;
-  // Health index (0-100, lower ppm = higher health)
+  // Health index (0-100, lower gasIndex = higher health)
   const healthScore=Math.max(0,Math.min(100,Math.round(100-(avg-60)/1.8)));
   document.getElementById('stat-health').textContent=healthScore+'/100';
   document.getElementById('stat-health').style.color=healthScore>70?'#00ff88':healthScore>45?'#ff9500':'#ff2244';
@@ -1004,11 +1008,11 @@ function updateStats(){
 // HEALTH PANEL
 // ════════════════════════════════════════════════════════════
 function updateHealthPanel(){
-  const avg=Math.round(ZONES.reduce((s,z)=>s+z.ppm,0)/ZONES.length);
+  const avg=Math.round(ZONES.reduce((s,z)=>s+z.gasIndex,0)/ZONES.length);
   const score=Math.max(0,Math.min(100,Math.round(100-(avg-60)/1.8)));
   const critCount=ZONES.filter(z=>z.level==='CRITICAL').length;
   const safeCount=ZONES.filter(z=>z.level==='GOOD').length;
-  const peakAQI=Math.max(...ZONES.map(z=>Math.round(z.ppm*0.92)));
+  const peakAQI=Math.max(...ZONES.map(z=>Math.round(z.gasIndex*0.92)));
   document.getElementById('health-score').textContent=score;
   const label=score>75?'HEALTHY':score>55?'MODERATE':score>35?'DEGRADED':'CRITICAL';
   document.getElementById('health-label').textContent=label;
@@ -1042,27 +1046,27 @@ setInterval(()=>{
 // ════════════════════════════════════════════════════════════
 const rankFlicker={};  // zoneId -> small display noise offset
 function updateRankPanel(){
-  const sorted=[...ZONES].sort((a,b)=>b.ppm-a.ppm);
-  const maxPPM=sorted[0].ppm;
+  const sorted=[...ZONES].sort((a,b)=>b.gasIndex-a.gasIndex);
+  const maxGasIndex=sorted[0].gasIndex;
   const inner=document.getElementById('rank-inner');
   // Flicker: each zone gets a tiny ±1-3 display noise
   sorted.forEach(z=>{ rankFlicker[z.id]=(rankFlicker[z.id]||0)+(Math.random()*2-1); rankFlicker[z.id]=Math.max(-3,Math.min(3,rankFlicker[z.id]));});
   inner.innerHTML=sorted.map((z,i)=>{
     const c=COLORS[z.level];
-    const displayPPM=Math.round(z.ppm+rankFlicker[z.id]);
-    const barW=Math.round((displayPPM/maxPPM)*100);
-    const delta=Math.round(z.ppm-z.base);
+    const displayGasIndex=Math.round(z.gasIndex+rankFlicker[z.id]);
+    const barW=Math.round((displayGasIndex/maxGasIndex)*100);
+    const delta=Math.round(z.gasIndex-z.base);
     const deltaSign=delta>=0?'+':'-';
     const deltaAbs=Math.abs(delta);
     const deltaColor=delta>0?'#ff5566':'#00ff88';
     const trend=delta>0?'▲':'▼';
     const trendAnim=delta>0?'rankup':'rankdown';
     // Mini sparkbar (5 history samples faked per zone)
-    const miniH=z.ppm>z.base?'▁▂▃▄▅':'▅▄▃▂▁';
+    const miniH=z.gasIndex>z.base?'▁▂▃▄▅':'▅▄▃▂▁';
     return `<div class="rank-row" onclick="flyToZone('${z.id}')">
       <div class="rank-num">${i+1}</div>
       <div class="rank-name" style="color:${c}">${z.name}</div>
-      <div class="rank-ppm rank-ppm-live" id="rp-${z.id}" style="color:${c}">${displayPPM}</div>
+      <div class="rank-gasIndex rank-gasIndex-live" id="rp-${z.id}" style="color:${c}">${displayGasIndex}</div>
       <div class="rank-bar-track"><div class="rank-bar-fill" style="width:${barW}%;background:${c}88;transition:width 0.8s ease"></div></div>
       <div class="rank-delta" style="color:${deltaColor}">${deltaSign}${deltaAbs}</div>
     </div>`;
@@ -1076,13 +1080,13 @@ function flyToZone(id){
   setTimeout(()=>openPopup(z,markers[id]),1200);
 }
 
-// Fast rank micro-tick: only updates the PPM numbers every 1.2s for live feel
+// Fast rank micro-tick: only updates the GAS INDEX numbers every 1.2s for live feel
 setInterval(()=>{
   ZONES.forEach(z=>{
     const el=document.getElementById('rp-'+z.id);
     if(el){
       const noise=Math.round(Math.random()*4-2);
-      el.textContent=Math.max(35,Math.round(z.ppm+noise));
+      el.textContent=Math.max(35,Math.round(z.gasIndex+noise));
       el.style.opacity='0.6';
       setTimeout(()=>{if(el)el.style.opacity='1';},120);
     }
@@ -1134,9 +1138,9 @@ function updateStatusRing(score,avg){
   ring.style.strokeDashoffset=(circ-(circ*pct));
   const col=score>70?'#00ff88':score>45?'#ff9500':'#ff2244';
   ring.style.stroke=col;
-  const modes=['SYS\nOK','AVG\nPPM','HLTH'];
+  const modes=['SYS\nOK','AVG\nGAS','HLTH'];
   if(ringMode===0){label.innerHTML='SYS<br>'+(score>70?'OK':'⚠');label.style.color=col;}
-  else if(ringMode===1){label.innerHTML=avg+'<br><span style="font-size:6px">PPM</span>';label.style.color=col;}
+  else if(ringMode===1){label.innerHTML=avg+'<br><span style="font-size:6px">GAS INDEX</span>';label.style.color=col;}
   else{label.innerHTML=score+'<br><span style="font-size:6px">HLTH</span>';label.style.color=col;}
 }
 function cycleRingMode(){ringMode=(ringMode+1)%3;}
@@ -1151,7 +1155,7 @@ const INSIGHTS=[
   {text:'Arumbakkam: PM2.5 correlates with Monday morning traffic surge',color:'#ffdd00',border:'var(--watch)'},
   {text:'Alandur metro ops causing 40% of local CO₂ — diesel fleet',color:'#ff9500',border:'var(--moderate)'},
   {text:'T.Nagar commercial strip: peak hours 18:00–20:00 risk window',color:'#ffdd00',border:'var(--watch)'},
-  {text:'Ramapuram: signal-sync intervention projected −18 ppm in 3 weeks',color:'#00ff88',border:'var(--good)'},
+  {text:'Ramapuram: signal-sync intervention projected −18 index in 3 weeks',color:'#00ff88',border:'var(--good)'},
   {text:'Industrial corridor: scrubber efficiency below 60% — critical',color:'#ff3b3b',border:'var(--critical)'},
 ];
 let insightIdx=0;
@@ -1356,7 +1360,7 @@ function showIndustryVisual(z,applyNum){
   const reduction=applyNum===2?'−90':'−55';
   const lbl=L.marker([z.lat,z.lng],{icon:L.divIcon({className:'',html:`<div style="background:rgba(40,20,0,0.92);border:1px solid #ff9500;color:#ff9500;font-family:'Orbitron',monospace;font-size:8px;padding:3px 10px;border-radius:2px;white-space:nowrap;box-shadow:0 0 12px rgba(255,149,0,0.4)">🏭 SCRUBBING${applyNum===2?' LEVEL 2':''} DEPLOYED</div>`,iconSize:[240,20],iconAnchor:[120,-24]})});
   addL(z.id,T,lbl);
-  const badge=L.marker([z.lat+0.005,z.lng],{icon:L.divIcon({className:'',html:`<div style="background:rgba(255,149,0,0.12);border:1px solid #ff9500;color:#ff9500;font-family:'Orbitron',monospace;font-size:15px;font-weight:900;padding:6px 12px;border-radius:3px;box-shadow:0 0 16px rgba(255,149,0,0.3);text-align:center">${reduction} ppm<br><span style="font-size:8px;opacity:0.7">PROJECTED</span></div>`,iconSize:[150,52],iconAnchor:[75,26]})});
+  const badge=L.marker([z.lat+0.005,z.lng],{icon:L.divIcon({className:'',html:`<div style="background:rgba(255,149,0,0.12);border:1px solid #ff9500;color:#ff9500;font-family:'Orbitron',monospace;font-size:15px;font-weight:900;padding:6px 12px;border-radius:3px;box-shadow:0 0 16px rgba(255,149,0,0.3);text-align:center">${reduction} index<br><span style="font-size:8px;opacity:0.7">PROJECTED</span></div>`,iconSize:[150,52],iconAnchor:[75,26]})});
   addL(z.id,T,badge);
   map.flyTo([z.lat,z.lng],13,{duration:1.0});
 }
@@ -1412,7 +1416,7 @@ function intervene(type){
       });
     });
     resetCounts();
-    ZONES.forEach(zn=>{zn.ppm=zn.base;updateZoneLevel(zn)});
+    ZONES.forEach(zn=>{zn.gasIndex=zn.base;updateZoneLevel(zn)});
     redrawCircles();updateStats();updateRankPanel();updateHealthPanel();
     showToast('↺ All interventions cleared — zones reset to baseline');
     return;
@@ -1424,11 +1428,11 @@ function intervene(type){
   const applyNum=getCount(z.id,type);
   let msg='';
 
-  if(type==='trees'){z.ppm=Math.max(35,z.ppm-30);showTreesVisual(z,applyNum);msg=`🌳 ${applyNum===2?1000:500} trees in ${z.name} — −${applyNum===2?60:30} ppm | ₹${applyNum===2?2.4:1.2} Cr`;}
-  else if(type==='trucks'){z.ppm=Math.max(35,z.ppm-20);showRerouteVisual(z,applyNum);msg=`🚛 Bypass${applyNum===2?' extended':''} in ${z.name} — −${applyNum===2?40:20} ppm | ₹${applyNum===2?1.8:0.9} Cr`;}
-  else if(type==='industry'){z.ppm=Math.max(35,z.ppm-55);showIndustryVisual(z,applyNum);msg=`🏭 Scrubbing${applyNum===2?' Lv2':''} in ${z.name} — −${applyNum===2?90:55} ppm | ₹${applyNum===2?3.6:1.8} Cr`;}
-  else if(type==='ev'){z.ppm=Math.max(35,z.ppm-25);showEVVisual(z,applyNum);msg=`⚡ EV${applyNum===2?' + bus':''} in ${z.name} — −${applyNum===2?50:25} ppm | ₹${applyNum===2?4.8:2.4} Cr`;}
-  else if(type==='signals'){z.ppm=Math.max(35,z.ppm-15);showSignalsVisual(z,applyNum);msg=`🚦 AI signals${applyNum===2?' Phase 2':''} in ${z.name} — −${applyNum===2?30:15} ppm | ₹${applyNum===2?0.6:0.3} Cr`;}
+  if(type==='trees'){z.gasIndex=Math.max(35,z.gasIndex-30);showTreesVisual(z,applyNum);msg=`🌳 ${applyNum===2?1000:500} trees in ${z.name} — −${applyNum===2?60:30} index | ₹${applyNum===2?2.4:1.2} Cr`;}
+  else if(type==='trucks'){z.gasIndex=Math.max(35,z.gasIndex-20);showRerouteVisual(z,applyNum);msg=`🚛 Bypass${applyNum===2?' extended':''} in ${z.name} — −${applyNum===2?40:20} index | ₹${applyNum===2?1.8:0.9} Cr`;}
+  else if(type==='industry'){z.gasIndex=Math.max(35,z.gasIndex-55);showIndustryVisual(z,applyNum);msg=`🏭 Scrubbing${applyNum===2?' Lv2':''} in ${z.name} — −${applyNum===2?90:55} index | ₹${applyNum===2?3.6:1.8} Cr`;}
+  else if(type==='ev'){z.gasIndex=Math.max(35,z.gasIndex-25);showEVVisual(z,applyNum);msg=`⚡ EV${applyNum===2?' + bus':''} in ${z.name} — −${applyNum===2?50:25} index | ₹${applyNum===2?4.8:2.4} Cr`;}
+  else if(type==='signals'){z.gasIndex=Math.max(35,z.gasIndex-15);showSignalsVisual(z,applyNum);msg=`🚦 AI signals${applyNum===2?' Phase 2':''} in ${z.name} — −${applyNum===2?30:15} index | ₹${applyNum===2?0.6:0.3} Cr`;}
 
   updateZoneLevel(z);redrawCircles();updateStats();updateRankPanel();updateHealthPanel();
   pulseZoneMarker(z,'#00ff88');
@@ -1485,7 +1489,7 @@ function openForecastModalZone(zoneId){
   const zone=zoneId?ZONES.find(z=>z.id===zoneId):null;
   const label=zone?`ZONE: ${zone.name.toUpperCase()}`:'CITY-WIDE CHENNAI AVG';
   document.getElementById('fc-zone-label').textContent=label;
-  fcBase=zone?zone.ppm:Math.round(ZONES.reduce((s,z)=>s+z.ppm,0)/ZONES.length);
+  fcBase=zone?zone.gasIndex:Math.round(ZONES.reduce((s,z)=>s+z.gasIndex,0)/ZONES.length);
   fcTick=0;
   // Build initial 11-point series
   fcNoAction=[]; fcWithInt=[];
@@ -1516,8 +1520,8 @@ function openForecastModalZone(zoneId){
       // Update result boxes
       const noDelta=Math.round(fcNoAction[fcNoAction.length-1]-fcBase);
       const intDelta=Math.round(fcWithInt[fcWithInt.length-1]-fcBase);
-      document.getElementById('fc-noval').textContent=(noDelta>=0?'+':'')+noDelta+' ppm';
-      document.getElementById('fc-intval').textContent=(intDelta>=0?'+':'')+intDelta+' ppm';
+      document.getElementById('fc-noval').textContent=(noDelta>=0?'+':'')+noDelta+' gasIndex';
+      document.getElementById('fc-intval').textContent=(intDelta>=0?'+':'')+intDelta+' gasIndex';
     },1400);
   }));
 }
@@ -1571,7 +1575,7 @@ function drawForecastChart(){
   ctx.beginPath();ctx.moveTo(48,toY(fcBase));ctx.lineTo(W-10,toY(fcBase));
   ctx.strokeStyle='rgba(255,255,255,0.14)';ctx.lineWidth=1;ctx.setLineDash([3,5]);ctx.stroke();ctx.setLineDash([]);
   ctx.fillStyle='rgba(255,255,255,0.22)';ctx.font='7px Share Tech Mono';ctx.textAlign='left';
-  ctx.fillText('BASELINE '+Math.round(fcBase)+' ppm',50,toY(fcBase)-3);
+  ctx.fillText('BASELINE '+Math.round(fcBase)+' gasIndex',50,toY(fcBase)-3);
   // Red line
   ctx.beginPath();ctx.moveTo(toX(0,fcNoAction.length),toY(fcNoAction[0]));
   fcNoAction.forEach((v,i)=>{if(i>0)ctx.lineTo(toX(i,fcNoAction.length),toY(v));});
@@ -1607,7 +1611,7 @@ function updateTicker(){
     <span class="ticker-item">
       <span class="ticker-dot" style="background:${COLORS[z.level]};box-shadow:0 0 4px ${COLORS[z.level]}"></span>
       <span style="color:${COLORS[z.level]}">${z.name.toUpperCase()}</span>
-      <span style="color:#fff;font-weight:700">${Math.round(z.ppm)} ppm</span>
+      <span style="color:#fff;font-weight:700">${Math.round(z.gasIndex)} index</span>
       <span style="color:rgba(200,252,230,0.4)">${LEVEL_NAMES_FULL[z.level]}</span>
     </span>
   `).join('');
@@ -1636,13 +1640,13 @@ function showToast(msg){
 // CONTEXT-AWARE RECOMMENDATIONS
 // ════════════════════════════════════════════════════════════
 const ZONE_CONTEXT = {
-  ramapuram: {primary:'traffic',rec:'Signal-sync corridors will reduce idle emissions by 22%. Pair with EV push for max effect.',impact:'−18 ppm est. | ₹0.9 Cr | 3 weeks',action:'signals'},
-  velachery: {primary:'traffic',rec:'Heavy vehicle rerouting via NH716 bypass is highest ROI action. 62% of pollution is vehicle-sourced.',impact:'−20 ppm est. | ₹0.9 Cr | 2 months',action:'trucks'},
-  perungudi: {primary:'industry',rec:'DG sets in IT parks are primary source. Mandate grid power + scrubbers during peak hours.',impact:'−55 ppm est. | ₹1.8 Cr | 8 months',action:'industry'},
-  arumbakkam:{primary:'traffic',rec:'Odd-even scheme combined with AI traffic signals shows 31% reduction in simulations.',impact:'−35 ppm est. | ₹0.6 Cr | 1 month',action:'signals'},
-  alandur:   {primary:'industry',rec:'Metro depot diesel fleet is 40% of CO₂. CNG/EV transition is critical path.',impact:'−25 ppm est. | ₹2.4 Cr | 12 months',action:'ev'},
-  tambaram:  {primary:'domestic',rec:'Green belt is working. Expand afforestation to maintain buffer zone status.',impact:'−12 ppm est. | ₹0.5 Cr | 6 months',action:'trees'},
-  tnagar:    {primary:'commercial',rec:'Pedestrian zones + EV-only commercial strip on Usman Road — reduce PM2.5 peak by 28%.',impact:'−22 ppm est. | ₹1.1 Cr | 4 months',action:'ev'},
+  ramapuram: {primary:'traffic',rec:'Signal-sync corridors will reduce idle emissions by 22%. Pair with EV push for max effect.',impact:'−18 index est. | ₹0.9 Cr | 3 weeks',action:'signals'},
+  velachery: {primary:'traffic',rec:'Heavy vehicle rerouting via NH716 bypass is highest ROI action. 62% of pollution is vehicle-sourced.',impact:'−20 index est. | ₹0.9 Cr | 2 months',action:'trucks'},
+  perungudi: {primary:'industry',rec:'DG sets in IT parks are primary source. Mandate grid power + scrubbers during peak hours.',impact:'−55 index est. | ₹1.8 Cr | 8 months',action:'industry'},
+  arumbakkam:{primary:'traffic',rec:'Odd-even scheme combined with AI traffic signals shows 31% reduction in simulations.',impact:'−35 index est. | ₹0.6 Cr | 1 month',action:'signals'},
+  alandur:   {primary:'industry',rec:'Metro depot diesel fleet is 40% of CO₂. CNG/EV transition is critical path.',impact:'−25 index est. | ₹2.4 Cr | 12 months',action:'ev'},
+  tambaram:  {primary:'domestic',rec:'Green belt is working. Expand afforestation to maintain buffer zone status.',impact:'−12 index est. | ₹0.5 Cr | 6 months',action:'trees'},
+  tnagar:    {primary:'commercial',rec:'Pedestrian zones + EV-only commercial strip on Usman Road — reduce PM2.5 peak by 28%.',impact:'−22 index est. | ₹1.1 Cr | 4 months',action:'ev'},
 };
 
 function updateContextRec(){
@@ -1663,7 +1667,7 @@ function autoOptimize(){
   setTimeout(()=>{
     // Apply best action to each zone based on its primary source
     ZONES.forEach(z=>{
-      if(z.ppm<80)return; // already good
+      if(z.gasIndex<80)return; // already good
       const ctx=ZONE_CONTEXT[z.id];
       if(!ctx)return;
       const action=ctx.action;
@@ -1671,11 +1675,11 @@ function autoOptimize(){
       if(count>=2)return;
       bumpCount(z.id,action);
       const applyNum=getCount(z.id,action);
-      if(action==='trees'){z.ppm=Math.max(35,z.ppm-30);showTreesVisual(z,applyNum);}
-      else if(action==='trucks'){z.ppm=Math.max(35,z.ppm-20);showRerouteVisual(z,applyNum);}
-      else if(action==='industry'){z.ppm=Math.max(35,z.ppm-55);showIndustryVisual(z,applyNum);}
-      else if(action==='ev'){z.ppm=Math.max(35,z.ppm-25);showEVVisual(z,applyNum);}
-      else if(action==='signals'){z.ppm=Math.max(35,z.ppm-15);showSignalsVisual(z,applyNum);}
+      if(action==='trees'){z.gasIndex=Math.max(35,z.gasIndex-30);showTreesVisual(z,applyNum);}
+      else if(action==='trucks'){z.gasIndex=Math.max(35,z.gasIndex-20);showRerouteVisual(z,applyNum);}
+      else if(action==='industry'){z.gasIndex=Math.max(35,z.gasIndex-55);showIndustryVisual(z,applyNum);}
+      else if(action==='ev'){z.gasIndex=Math.max(35,z.gasIndex-25);showEVVisual(z,applyNum);}
+      else if(action==='signals'){z.gasIndex=Math.max(35,z.gasIndex-15);showSignalsVisual(z,applyNum);}
       updateZoneLevel(z);
     });
     redrawCircles();updateStats();updateRankPanel();updateHealthPanel();
@@ -1716,7 +1720,7 @@ function showSignalsVisual(z, applyNum){
 // ════════════════════════════════════════════════════════════
 const sensitiveMarkers={schools:[],hospitals:[]};
 let sensitiveState={schools:false,hospitals:false,noaction:false};
-let noActionInterval=null, noActionPPMGain=0;
+let noActionInterval=null, noActionGasGain=0;
 
 // FIX 4: Real verified institution coordinates — exact lat/lng for Google Maps verification
 const SENSITIVE_LOCATIONS=[
@@ -1804,11 +1808,11 @@ function toggleSensitive(type){
 
 function handleNoActionSim(on){
   document.getElementById('noaction-badge').style.display=on?'block':'none';
-  if(!on){if(noActionInterval)clearInterval(noActionInterval);noActionInterval=null;noActionPPMGain=0;return;}
-  noActionPPMGain=0;
+  if(!on){if(noActionInterval)clearInterval(noActionInterval);noActionInterval=null;noActionGasGain=0;return;}
+  noActionGasGain=0;
   noActionInterval=setInterval(()=>{
-    noActionPPMGain+=Math.round(Math.random()*3+1);
-    document.getElementById('noaction-ppm').textContent=noActionPPMGain;
+    noActionGasGain+=Math.round(Math.random()*3+1);
+    document.getElementById('noaction-gasIndex').textContent=noActionGasGain;
   },1500);
   showToast('⚠ No-Action Simulation started — watch CO₂ climb with zero intervention');
 }
@@ -1817,9 +1821,9 @@ function handleNoActionSim(on){
 // CARBON ABSORPTION INDEX
 // ════════════════════════════════════════════════════════════
 function updateAbsorptionPanel(){
-  const avgPPM=ZONES.reduce((s,z)=>s+z.ppm,0)/ZONES.length;
-  // Emission proxy: based on avg ppm (higher = more emission)
-  const emitRate=Math.round(avgPPM*0.8+Math.random()*5);
+  const avgGasIndex=ZONES.reduce((s,z)=>s+z.gasIndex,0)/ZONES.length;
+  // Emission proxy: based on avg gasIndex (higher = more emission)
+  const emitRate=Math.round(avgGasIndex*0.8+Math.random()*5);
   // Absorption proxy: based on tree interventions applied + base green
   const treeCount=Object.keys(interventionLayers).reduce((sum,zid)=>{
     return sum+(((interventionLayers[zid]||{})['trees']||[]).length>0?1:0);
@@ -1846,7 +1850,7 @@ function updateAbsorptionPanel(){
 // ════════════════════════════════════════════════════════════
 // INTERVALS
 // ════════════════════════════════════════════════════════════
-setInterval(updatePPM,3500);
+setInterval(updateGasIndex,3500);
 setInterval(addFeedLine,3500);
 setInterval(triggerSpike,75000);
 setInterval(updateWind,25000);
@@ -1858,7 +1862,7 @@ setInterval(updateAbsorptionPanel,3000);
 // ════════════════════════════════════════════════════════════
 // INIT
 // ════════════════════════════════════════════════════════════
-const loaderMessages=['INITIALIZING SENSORS...','LOADING CHENNAI ZONE DATA...','CALIBRATING CO₂ THRESHOLDS...','CONNECTING MQTT BROKER...','SYSTEM ONLINE — MONITORING ACTIVE'];
+const loaderMessages=['INITIALIZING SIMULATION...','LOADING CHENNAI ZONE DATA...','CALIBRATING CO₂ THRESHOLDS...','LOADING SIMULATED TELEMETRY...','SYSTEM ONLINE — MONITORING ACTIVE'];
 let lm=0;
 const lmInterval=setInterval(()=>{
   document.getElementById('loader-text').textContent=loaderMessages[Math.min(lm,loaderMessages.length-1)];
