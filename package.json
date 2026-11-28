@@ -1,13 +1,12 @@
 {
-  "name": "react-example",
+  "name": "carbonmind",
   "private": true,
-  "version": "0.0.0",
+  "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "dev": "concurrently \"npm run frontend\" \"npm run server\"",
-    "start": "concurrently \"npm run frontend\" \"npm run server\"",
-    "frontend": "vite --port=3000 --host=0.0.0.0",
+    "dev": "concurrently -n web,api \"npm:frontend\" \"npm:server\"",
+    "start": "concurrently -n web,api \"npm:frontend\" \"npm:server\"",
+    "frontend": "vite --port 3000 --host 127.0.0.1",
     "server": "node server.js",
     "build": "vite build",
     "preview": "vite preview",
