@@ -8,6 +8,13 @@ export const Header = () => {
     <header className="flex flex-col border-b border-white/[0.05] bg-carbon-bg relative z-[100]">
       {/* Top Decoration Line */}
       <div className="h-[1px] w-full bg-gradient-to-r from-transparent via-carbon-primary/30 to-transparent" />
+
+      {/* Demonstration Build Notice — keeps every screen (and every screenshot) truthful */}
+      <div className="w-full bg-[#1a1206] border-b border-amber-400/20 px-4 py-1.5 flex items-center justify-center">
+        <span className="text-[9px] sm:text-[10px] font-mono font-bold uppercase tracking-[0.18em] text-amber-300/80 text-center">
+          Demonstration build — sensor readings are simulated · cost and impact figures are illustrative
+        </span>
+      </div>
       
       <div className="px-10 py-5 flex items-center justify-between">
         <div className="flex items-center gap-12">
