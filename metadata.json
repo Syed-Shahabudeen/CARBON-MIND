@@ -1,6 +1,6 @@
 {
-  "name": "CarbonMind — Urban CO₂ Decision Intelligence System",
-  "description": "An advanced urban air quality decision intelligence platform for Chennai, providing real-time monitoring, AI-driven cause analysis, and intervention simulations.",
+  "name": "CarbonMind — Urban air-quality decision intelligence",
+  "description": "Urban air-quality decision intelligence: ESP32 sensor nodes, dashboard, simulator, VayuBot. Prototype: one physical sensor node plus a seven-zone demonstration dashboard whose zone values and forecast are simulated.",
   "requestFramePermissions": ["microphone"],
   "majorCapabilities": ["AI Chat", "Data Visualization", "Simulation", "PDF Reporting"]
 }
