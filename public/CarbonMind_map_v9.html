@@ -730,10 +730,14 @@ let ringMode=0;
 // ════════════════════════════════════════════════════════════
 // MAP INIT
 // ════════════════════════════════════════════════════════════
-const map = L.map('map',{zoomControl:false,attributionControl:false}).setView([13.0200,80.1900],12);
+const map = L.map('map',{zoomControl:false,attributionControl:true}).setView([13.0200,80.1900],12);
 L.control.zoom({position:'bottomright'}).addTo(map);
-L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{
-  maxZoom:19,subdomains:'abcd'
+// Dark basemap that does not need an API key. CARTO's dark_all now stamps tiles
+// with "API KEY REQUIRED" unless a key is supplied, so the basemap is Esri's
+// Dark Gray Canvas, which is keyless and carries a required attribution.
+L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',{
+  maxZoom:16,
+  attribution:'Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors'
 }).addTo(map);
 
 // ════════════════════════════════════════════════════════════
