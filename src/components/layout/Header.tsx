@@ -27,7 +27,6 @@ export const Header = () => {
               <h1 className="text-xl font-orbitron font-extrabold tracking-[0.1em] text-white">
                 CARBON<span className="text-carbon-primary">MIND</span>
               </h1>
-              <div className="text-[8px] font-mono font-bold text-white/20 uppercase tracking-[0.4em]">Integrated OS v4.0</div>
             </div>
           </NavLink>
 
@@ -60,7 +59,7 @@ export const Header = () => {
         <div className="flex items-center gap-6">
           <div className="flex items-center gap-4 px-5 py-2.5 bg-[#0a1f12] border border-white/[0.05] rounded-md shadow-inner">
             <div className="w-1.5 h-1.5 bg-carbon-primary rounded-full animate-pulse shadow-[0_0_8px_#10ff9d]" />
-            <span className="text-[10px] font-mono font-bold text-white/60 uppercase tracking-[0.2em]">TELEMETRY ACTIVE</span>
+            <span className="text-[10px] font-mono font-bold text-white/60 uppercase tracking-[0.2em]">SIMULATED FEED</span>
           </div>
           
           <button className="p-3 bg-white/5 border border-white/10 rounded-lg hover:bg-white/10 transition-all group">

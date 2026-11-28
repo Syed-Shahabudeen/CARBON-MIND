@@ -24,7 +24,7 @@ Both `Dashboard.tsx` and `Home.tsx` start an interval that applies a small rando
 walk to every zone's gas index through `updateZoneGasIndex`. The status band is recomputed
 from the new value with the same thresholds used everywhere else. Nothing is
 fetched: there is no MQTT broker, no WebSocket and no device API in this build.
-The header's "TELEMETRY ACTIVE" badge refers to that in-browser loop.
+The header's "SIMULATED FEED" badge refers to that in-browser loop.
 
 ### One source of truth for numbers
 

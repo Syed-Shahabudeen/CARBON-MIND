@@ -35,7 +35,7 @@ export default function Home() {
             className="flex items-center gap-4 px-6 py-2.5 bg-[#0a1f12] border border-white/[0.05] rounded-md"
           >
             <Cpu className="w-4 h-4 text-carbon-primary" />
-            <span className="text-[10px] font-mono font-bold tracking-[0.3em] uppercase text-white/50">Integrated OS v4.0 // System Alpha</span>
+            <span className="text-[10px] font-mono font-bold tracking-[0.3em] uppercase text-white/50">Chennai // Seven Modelled Zones</span>
           </motion.div>
 
           <motion.div
@@ -56,8 +56,8 @@ export default function Home() {
             transition={{ duration: 0.8, delay: 0.3 }}
             className="max-w-md text-white/40 text-[16px] leading-loose font-medium uppercase tracking-wider font-rajdhani"
           >
-            Deploying neural atmospheric analysis across the Chennai Municipal network. 
-            Real-time cause attribution and 30-minute predictive modeling active.
+            One ESP32 gas-sensor node and seven modelled Chennai zones. 
+            Rule-based 30-minute forecast, simulated zone values.
           </motion.p>
 
           <div className="flex items-center gap-6 mt-4">

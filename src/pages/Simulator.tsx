@@ -40,7 +40,7 @@ export default function Simulator() {
     <div className="p-12 max-w-[1400px] mx-auto flex flex-col gap-12 bg-carbon-bg min-h-[calc(100vh-80px)]">
       <div className="flex flex-col gap-2">
         <h1 className="font-orbitron font-medium text-4xl tracking-tight text-white uppercase">Intervention Command</h1>
-        <p className="text-white/30 text-[11px] font-bold tracking-[0.4em] uppercase">Simulation Engine v4.2 — Urban Decision Intelligence</p>
+        <p className="text-white/30 text-[11px] font-bold tracking-[0.4em] uppercase">Scenario model — projected outcomes are illustrative</p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
