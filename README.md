@@ -11,6 +11,10 @@ still needs funding.
 [![CI](https://github.com/Syed-Shahabudeen/CARBON-MIND/actions/workflows/ci.yml/badge.svg)](https://github.com/Syed-Shahabudeen/CARBON-MIND/actions/workflows/ci.yml)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-0a7d4f.svg)](LICENSE)
 
+**Reviewing this for a funding or government event?** Start with the one-page
+[submission brief](docs/SUBMISSION.md) — problem with cited sources, what exists
+today, what is simulated, and the Rs 1,00,000 plan.
+
 > **Read this first:** the dashboard runs on a simulated feed. **All seven zones are
 > simulated — none of them is a real monitoring station.** One breadboard node
 > exists and has been photographed; the seven-zone city view is a modelled
@@ -212,6 +216,7 @@ cannot mistake an uncalibrated node for a reference-grade one.
 | [docs/PRIVACY_AND_SAFETY.md](docs/PRIVACY_AND_SAFETY.md) | What data is collected, what is public, what is never collected |
 | [docs/FUNDING_AND_SUSTAINABILITY.md](docs/FUNDING_AND_SUSTAINABILITY.md) | The Rs 1,00,000 plan, every line marked projected |
 | [docs/HARDWARE.md](docs/HARDWARE.md) | Pointer to the hardware folder and the calibration caveat |
+| [docs/SUBMISSION.md](docs/SUBMISSION.md) | One-page brief for reviewers: problem, state, funding ask, governance |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Conventions, honesty rules, how to run checks |
 | [CHANGELOG.md](CHANGELOG.md) | Release history |
 
